@@ -1,0 +1,791 @@
+Python (prononcé /pi.tɔ̃/) est un langage de programmation interprété, multiparadigme et multiplateformes. Il favorise la programmation impérative structurée, fonctionnelle et orientée objet. Il est doté d'un typage dynamique fort, d'une gestion automatique de la mémoire par ramasse-miettes et d'un système de gestion d'exceptions. Il a des similarités avec Perl, Ruby, Scheme, Smalltalk et Tcl.
+Le langage Python est placé sous une licence libre proche de la licence BSD et fonctionne sur la plupart des plateformes informatiques, des smartphones aux ordinateurs centraux, de Microsoft Windows à Unix avec notamment GNU/Linux en passant par macOS, ou encore Android, iOS, et peut aussi être traduit en Java ou .NET. Il est conçu pour optimiser la productivité des programmeurs en offrant des outils de haut niveau et une syntaxe simple à utiliser.
+
+
+Python est un langage de programmation qui peut s'utiliser dans de nombreux contextes grâce à des bibliothèques spécialisées.
+Il est utilisé comme langage de script pour automatiser des tâches comme la récupération de la météo sur Internet ou l'enchaînement d'actions en conception assistée par ordinateur (voir la section Adoption). On l'utilise également comme langage de développement de prototype lorsqu'on a besoin d'une application fonctionnelle avant de l'optimiser avec un langage compilé. Il est particulièrement répandu dans le monde scientifique, et possède des bibliothèques optimisées pour le calcul numérique.
+C'est l'un des langages utilisés dans le domaine du big data, de l'informatique quantique et de l'intelligence artificielle incluant l'apprentissage automatique.
+
+
+Python est apprécié par les pédagogues qui y trouvent un langage où la syntaxe, clairement séparée des mécanismes de bas niveau, permet une initiation aisée aux concepts de base de la programmation.
+Cette initiation commence généralement au début du lycée en classe de seconde. Les élèves souhaitant approfondir le sujet peuvent choisir, en classes de première et de terminales, un enseignement de spécialité Numérique et sciences informatiques (NSI).
+Les calculatrices supportant Python destinées aux lycéens fonctionnent en Python 3. Ces calculatrices peuvent échanger des programmes avec des ordinateurs personnels.
+Chaque année, environ 14 000 lycéens participent à la Nuit du code, un challenge à partir de la classe de première NSI pour créer un jeu en 6 heures avec le moteur Pyxel de Python. À Berlin et Tokyo, les lycées français internationaux (LFI) participent à l'évènement.
+Au LFI de Pékin, l'Heure de code est en langage graphique Scratch de puzzles colorés aimantés pour les collégiens ou en langage textuel Python pour les lycéens. Drew Houston (Dropbox), Mark Zuckerberg (Meta), Bill Gates (Microsoft) et Barack Obama apportent leur soutien à Code.org, une organisation à but non lucratif à l'initiative de Hour of code et Hour of AI.
+En janvier-février, Passe ton hack d'abord réunit 7 000 lycéens en ligne pour capturer le drapeau en programmant en Python la détection d'une injection SQL, d'une attaque par force brute avec dictionnaire d'un mot de passe ou le décryptage d'un chiffrement par décalage de César.
+Python est utilisé comme langage de programmation dans l'enseignement secondaire et supérieur, notamment en France. Depuis 2013, il y est enseigné à tous les étudiants de classes préparatoires scientifiques dans le cadre du tronc commun (informatique commune). Auparavant, l'enseignement d'informatique était limité à une option en MP, l'enseignement se faisant en langage Caml ou Pascal. Cette option existe toujours, mais Pascal a été abandonné à partir de la session 2015 des concours et Caml a, lui, été enlevé au profit de OCaml dans cet enseignement. Les premières épreuves de concours portant sur le langage Python sont également celles de la session 2015.
+
+
+
+
+
+En 1982, au Centre pour les mathématiques et l'informatique (CWI) d'Amsterdam, aux Pays-Bas, l'informaticien Guido van Rossum participe au développement du langage de programmation ABC conçu pour l'enseignement :PUT "ABC" IN B cible les débutants (Beginners) absolus.
+Il travaille alors dans l'équipe du système d'exploitation Amoeba dont les appels systèmes sont difficilement interfaçables avec le Bourne shell utilisé comme interface utilisateur. Il estime alors qu'un langage de script inspiré d'ABC pourrait être intéressant comme interpréteur de commandes pour Amoeba.
+En 1989, profitant d'une semaine de vacances durant les fêtes de Noël, il utilise son ordinateur personnel pour écrire la première version du langage. Fan de la série télévisée Monty Python's Flying Circus, il décide de baptiser ce projet Python. Il s'est principalement inspiré d'ABC, par exemple pour l'indentation comme syntaxe ou les types de haut niveau mais aussi de Modula-3 pour la gestion des exceptions, du langage C et des outils UNIX.
+Durant l'année suivante, le langage commence à être adopté par l'équipe du projet Amoeba, Guido poursuivant son développement principalement pendant son temps libre. Entre le 19 et le 20 février 1991, la première version publique, numérotée 0.9.0, immédiatement patchée en 0.9.1, est postée sur le forum Usenet alt.sources.
+La dernière version sortie au CWI est Python 1.2.
+
+
+En 1995, van Rossum continue son travail sur Python à la Corporation for National Research Initiatives à Reston, en Virginie, où il sort plusieurs versions du logiciel.
+Au CNRI, l'équipe Python travaille sur le navigateur web expérimental Grail utilisant Tcl/Tk. Il est l'équivalent pour Python du navigateur HotJava, permettant d'exécuter des applets dans un environnement sécurisé. Il entraîne le développement de modules pour la bibliothèque standard de gestion de HTML.
+En 1999, le projet Computer Programming for Everybody (CP4E) est lancé conjointement entre le CNRI et la DARPA. Il s'agit d'utiliser Python comme un langage d'enseignement de la programmation. Cette initiative conduira à la création de l'environnement de développement dénommé IDLE.
+En décembre 1999, Andrew M. Kuchling, le manager pendant une décennie des versions de Python 2.0 à 2.7, publie une critique dénommée "Les bizarreries de Python" (Python Warts), qui synthétise les griefs les plus fréquents exprimés à l'encontre du langage. Ce document aura une influence certaine sur les développements futurs du langage.
+Du fait du manque de financement du projet par la DARPA, et du départ de nombreux développeurs Python du CNRI (dont Guido van Rossum), le projet IDLE s'éteint en 2000. Python 1.6 est la dernière version sortie au CNRI.
+
+
+En 2000, l'équipe principale de développement de Python déménage à BeOpen pour former l'équipe PythonLabs à l’origine de Python 2.0. Après cette version, Guido van Rossum et les autres développeurs de PythonLabs rejoignent Digital Creations à présent connue sous le nom de Zope Corporation.
+
+
+En 2001, Python 2.1 est une version dérivée de Python 1.6.1 et de Python 2.0. Sa licence est renommée Python Software Foundation License. Tout code, documentation et spécification ajouté, depuis la sortie de Python 2.1 alpha, est détenu par la Python Software Foundation (PSF), une association sans but lucratif fondée en 2001, modelée d'après l'Apache Software Foundation.
+
+
+En 2005, Guido van Rossum travaille sur les projets Mondrian et Rietveld.
+En 2008, Python 3.0 est publié. L'équipe Python a choisi de casser la compatibilité ascendante dans cette nouvelle version majeure pour :
+
+Réparer certains défauts du langage : par exemple l'orienté objet avec deux types de classes ;
+Nettoyer la bibliothèque standard de ses éléments obsolètes et redondants.
+En 2012, Python 3.1 corrige les erreurs de jeunesse de la version 3.0.
+
+
+En 2013, Guido van Rossum est embauché par Dropbox (mypy) jusqu'en 2019.
+
+
+En 2020, Guido van Rossum entre dans la division développeur chez Microsoft.
+Selon l'Index TIOBE, « Python, qui est devenu un élément incontournable de la science des données, du DevOps et du développement web, est aussi désormais le langage le plus populaire dans le classement de TIOBE. Classé troisième langage le plus populaire de l'index au début de l'année 2021, Python s'est hissé à la première place en octobre 2022 », notamment en raison de son efficacité pour l'apprentissage automatique.
+En août 2025, Python occupe la première place de ce classement tout comme en septembre 2026.
+
+
+
+
+Python a été conçu pour être un langage lisible. Il vise à être visuellement épuré. Par exemple, il possède moins de constructions syntaxiques que des langages structurés tels que C, Perl, ou Pascal. Les commentaires sont indiqués par le caractère croisillon #.
+Les blocs sont identifiés par l'indentation, au lieu d'accolades comme en C ou C++ ; ou de begin ... end comme en Pascal ou Ruby. Une augmentation de l'indentation marque le début d'un bloc, et une réduction de l'indentation marque la fin du bloc courant. Par convention, l'indentation est de quatre espaces en Python selon le standard de codage PEP 8.
+
+Remarque : L'indentation pourrait être modifiée ou supprimée dans la version en C sans modifier son comportement. De même, la fonction Python peut être écrite avec une expression conditionnelle. Cependant, une indentation correcte permet de détecter plus aisément des erreurs en cas d'imbrication de plusieurs blocs et facilite donc l'élimination de ces erreurs. C'est pourquoi il est préférable d'indenter convenablement les programmes en C. La version courte s'écrirait ainsi :
+
+
+Les mots-clés réservés du langage Python sont fournis dans la liste keyword.kwlist du module keyword.
+Les mots-clés de Python 2.7.5 sont les suivants : and, as, assert, break, class, continue, def, del, elif, else, except, exec, finally, for, from, global, if, import, in, is, lambda, not, or, pass, print, raise, return, try, while, with, yield.
+À partir de Python 3.0, print et exec ne sont plus des mots-clés du langage, mais des fonctions du module builtins. Sont ajoutés aux mots-clés : True, False, None et nonlocal. Les trois premiers étaient déjà présents dans les versions précédentes, mais ils ne sont plus modifiables (auparavant, l'affectation True = 1 était possible). nonlocal a été introduit par le PEP 3104, et permet, dans une fonction définie à l'intérieur d'une autre fonction, de modifier une variable d'un niveau supérieur de portée. Avant cela, seules les variables locales à la fonction, et globales (niveau module) étaient modifiables. Toutefois, il était possible, et ça l'est toujours sans le mot-clé nonlocal, de modifier un objet affecté à une variable d'un niveau de portée supérieur, par exemple une liste avec la méthode append - c'est évidemment impossible pour un objet immuable.
+
+À partir de Python 3.10, il y a 3 mots-clés contextuels (« soft keywords » en anglais) : match, case, _ identique à l’instruction switch-case. 
+
+
+Les types de base en Python sont relativement complets et puissants. Il y a, entre autres :
+Les objets numériques :
+
+int est le type des entiers relatifs. Avant la version 3.0, ce type était dénommé long, et le type int correspondait à un entier de 32 ou 64 bits. Néanmoins, une conversion automatique en type long évitait tout débordement. Maintenant, ce type correspond aux entiers relatifs avec une précision illimitée sans restriction de taille.
+long est le type des entiers relatifs, illimités de plus de 32 bits en Python 2, remplacé par le type int en Python 3.
+float est le type flottant équivalent au type double du C, soit tout nombre entre −1,7 × 10308 et 1,7 × 10308 sur les plateformes conforme à l'IEEE 754.
+complex est le type des approximations des nombres complexes (c'est-à-dire deux float).
+Les objets itérables sont parcourus à l'aide d'une boucle for de la manière suivante :
+
+bytearray est une chaîne d'octets modifiables. La version d'Unicode employée par Python peut être déterminée à l'aide de la variable unidata_version du module unicodedata.
+dict est un dictionnaire ou tableau associatif pour associer chaque clef unique à un objet. Ses méthodes sont .keys(), .values() ou .items().
+enumerate() énumère un objet itérable tel qu'une liste. Par rapport à la boucle for, il renvoie à la fois l'index et la valeur. L'objet énuméré n'est pas modifiable : il est dit immuable.
+file correspond à un fichier obtenu grâce à la méthode with open('c:\tool\python\pep-343.html', 'r') as file:
+frozenset forme une variante immuable d'un set.
+list est un tableau dynamique qui étend automatiquement sa taille lorsque nécessaire et accepte des types de données hétérogènes.
+range(nbr) est un compteur. Il génère une séquence de nombres de 0 à nbr - 1.
+set est un ensemble non ordonné d'objets.
+str est une chaîne de caractères itérable caractère par caractère. À partir de la version 3.0, les caractères sont en Unicode sur 16 ou 32 bits ; les chaînes d'octets sont des objets bytes. Dans les versions précédentes, ces objets étaient respectivement de type Unicode et str. Les objets str et bytes sont immuables.
+tuple (n-uplet) est une liste immuable d'objets de types pouvant être différents c'est-à-dire hétérogènes.
+typename est obtenu avec la fonction namedtuple(). C'est une variante des tuple permettant d'accéder à un élément du tuple avec un nom se comportant comme une variable. Contrairement aux dict, ces objets sont immuables.
+Les autres objets ne sont ni numériques ni itérables :
+
+bool est un booléen, soit le type de True et False renvoyés par exemple lors de comparaisons hors de l'utilisation de méthodes is_x().
+exception est le type d'un message d'erreur lancé lorsque le code lève une exception.
+function est le type d'une fonction, utilisé lors de l'appel des mots-clef def et lambda.
+module est le type d'un module, utilisé lors de l'appel des mots-clef import et from.
+None sert à dénoter qu'une variable est vide.
+NotImplementedType indique une absence d'implémentation du type auquel on essaie d'accéder.
+object est le type basique dont tous les autres types « héritent ».
+slice est une partie de type ou un objet extensible.
+type est le type du type des objets, obtenu grâce à la méthode type().
+Il est possible de dériver les classes des types de base pour créer ses propres types.
+On peut également fabriquer ses propres types d'objets itérables sans hériter des itérables de base en utilisant le protocole d'itération du langage.
+
+
+Python permet de programmer dans un style fonctionnel. Il dispose également des compréhensions de listes. Plus généralement, les compréhensions peuvent produire des générateurs, des dictionnaires ou des ensembles.
+Exemple : pour construire la liste des carrés des entiers naturels plus petits que 10, on peut utiliser l'expression :
+
+La liste des nombres pairs :
+
+Une table de passage des lettres de l'alphabet vers leur code ASCII :
+
+L'ensemble des lettres du mot "abracadabra" (produit l'ensemble {'a', 'b', 'r', 'c', 'd'}) :
+
+Une compréhension peut comprendre plusieurs boucles et filtres, et il existe une correspondance avec le code réalisant le même calcul à l'aide d'instructions for et if :
+
+Cependant, une différence notable dans la version sans compréhension est que les variables i et j existent, avec la valeur qu'elles avaient lors de leur dernier tour de boucle. Ce n'est pas le cas pour des constructions par compréhension.
+Une forme limitée de fonction anonyme est possible :
+
+Les fonctions lambda peuvent être définies en ligne et utilisées comme arguments dans des expressions fonctionnelles :
+
+retournera une liste constituée des nombres pairs inférieurs à 10.
+Le même résultat peut être obtenu avec :
+
+Les lambdas de Python n'admettent que des expressions et ne peuvent être utilisées comme fonctions anonymes généralisées ; mais en Python, toutes les fonctions sont des objets, elles peuvent donc être passées en arguments à d'autres fonctions, et appelées lorsque c'est nécessaire. En effet, une fonction définie avec def peut être créée à l'intérieur d'une autre fonction et on obtient ainsi une définition de fonction dans une variable locale, par exemple :
+
+Une fonction locale peut modifier l'environnement de la fonction qui l'a créée, grâce au mot-clé nonlocal (voir Fermeture (informatique)) :
+
+On peut ainsi créer plusieurs accumulateurs, faisant chacun référence à son propre total. Il est possible d'accéder à l'environnement d'une fonction locale à l'aide de l'attribut __closure__.
+
+
+Tous les types de base, les fonctions, les instances de classes (les objets « classiques » des langages C++ et Java) et les classes elles-mêmes (qui sont des instances de méta-classes) sont des objets.
+Une classe se définit avec le mot-clé class. Les classes Python supportent l'héritage multiple ; il n'y a pas de surcharge statique comme en C++, ou de restrictions sur l'héritage comme c'est le cas en Java (une classe implémente plusieurs interfaces et hérite d'une seule classe) mais le mécanisme des arguments optionnels et par mot-clé est plus général et plus flexible. En Python, l'attribut d'un objet peut référencer une variable d'instance ou de classe (le plus souvent une méthode). Il est possible de lire ou de modifier un attribut dynamiquement avec les fonctions :
+
+getattr(objet, "nom_attribut") 
+setattr(objet, "nom_attribut", nouvel_attribut)
+Exemple de deux classes simples :
+
+
+Python fournit un mécanisme élégant et orienté objet pour définir un ensemble prédéfini d'opérateurs : tout objet Python peut se voir doté de méthodes dites spéciales.
+Ces méthodes, commençant et finissant par deux tirets de soulignement (underscores), sont appelées lors de l'utilisation d'un opérateur sur l'objet : + (méthode __add__), += (méthode __iadd__), [] (méthode __getitem__), () (méthode __call__), etc. Des méthodes comme __repr__ et __str__ permettent de définir la représentation d'un objet dans l'interpréteur interactif et son rendu avec la fonction print.
+Les possibilités sont nombreuses et sont décrites dans la documentation du langage.
+Par exemple on peut définir l'addition de deux vecteurs à deux dimensions avec la classe suivante :
+
+
+Le mot-clef yield utilisé dans une fonction permet de faire de cette fonction un générateur. L'appel de cette fonction renvoie un objet de type generator, qui peut être utilisé dans une boucle for, par exemple.
+À chaque appel, le générateur effectue son traitement jusqu'à rencontrer le mot-clé yield, renvoie la valeur de l'expression yield, et à l'appel suivant, reprend son déroulement juste après le yield. Par exemple pour calculer la suite de Fibonacci, on peut écrire :
+
+Le module itertools permet de manipuler les générateurs. Par exemple, pour extraire les 10 premiers éléments du générateur précédent :
+
+Depuis Python 3.3, il est possible de produire un générateur à partir d'une fonction récursive, grâce à la syntaxe yield from, apparue dans le PEP 380 et qui « délègue » le calcul à un sous-générateur. L'exemple suivant calcule les permutations des dames correspondant aux solutions du problème des huit dames étendu à un échiquier de taille n × n.
+
+Un générateur peut sembler identique à une fonction qui retourne une liste par return, mais contrairement à une liste qui contient tous ses éléments, un générateur calcule ses éléments un par un.
+
+Ainsi, le test 36 in [n * n for n in range(10)] va s'effectuer sur la liste calculée en entier, alors que dans 36 in (n * n for n in range(10)), qui utilise un générateur, le calcul des carrés s'arrête dès que 36 est trouvé. On peut s'en convaincre en remplaçant n * n par un appel de fonction réalisant un effet de bord, par exemple un affichage à l'écran.
+
+
+Grâce à un usage intensif des dictionnaires (conteneur associatif développé avec des tables de hachage), Python permet d'explorer les divers objets du langage (introspection) et dans certains cas de les modifier (intercession).
+
+
+
+Le typage est dynamique. Il n'est pas vérifié à la compilation mais à l'exécution.
+Il n'est pas nécessaire d'indiquer le type des variables : Python est sans typage statique explicite.
+Python est fortement typé. Il interdit à l'exécution des opérations ayant peu de sens.
+Par exemple : concaténer par l'opérateur + un nombre réel ou entier à une chaîne str pour l'afficher avec print().
+Il n'y a pas de conversion automatique.
+Python propose les fonctions int() et str() permettant de convertir un nombre dans un autre type :
+
+En pratique, il n'est pas utile de préfixer les noms de variables par leur type.
+La conversion d'un nombre vers str est automatique avec une chaîne préfixée par f en mettant la variable entre accolades à l'intérieur de la chaîne sans opérateur + :
+
+Python utilise le typage dynamique dénommé duck typing : lors de l'exécution, si une méthode invoquée sur un objet a la même signature qu'une méthode déclarée sur cet objet, alors c'est cette dernière méthode qui est exécutée. De ce fait, invoquer une méthode qui n'existe pas sur un objet va échouer, signifiant que l'objet en question n'est pas du bon type.
+Python propose aussi un mécanisme de typage statique pour les attributs des classes grâce à l'API trait ou au patron de conception decorators.
+
+
+Depuis la version 3.0, Python propose l'annotation des variables dans les fonctions (introduit dans la PEP 3107). Ce qui permet de rendre le code plus lisible sans pour autant faire office de solution de typage statique puisque rien n'oblige à suivre ces annotations.En complément, depuis la version 3.5, Python propose le module typing (introduit dans la PEP 484).
+
+
+Il est possible d'effectuer une analyse statique des modules Python avec des outils comme Pylance, Pylint, mypy, ou PyChecker. Sans nécessiter une exécution, ces outils repèrent des fautes ou des constructions déconseillées. Par exemple, une classe qui hérite d'une classe abstraite et qui ne redéfinit pas les méthodes abstraites, ou bien des variables utilisées avant d'être déclarées, ou encore des attributs d'instance déclarés en dehors de la méthode __init__.
+
+
+Il est possible de désassembler le code intermédiaire (bytecode) produit par CPython, l'implémentation de référence de Python, à l'aide du module dis :
+
+Les instructions sont :
+
+
+En Python, tout est objet, dans le sens qu'une variable peut contenir une référence vers tous les éléments manipulés par le langage : nombres, méthodes, modules, etc. Néanmoins, avant la version 2.2, les classes et les instances de classes étaient un type d'objet particulier, ce qui signifiait qu'il était par exemple impossible de dériver sa propre sous-classe de l'objet list.
+
+
+Le modèle objet de Python est inspiré de celui de Modula-3. Parmi ces emprunts se trouve l'obligation de déclarer l'instance de l'objet courant, conventionnellement nommée self, comme premier argument des méthodes, et à chaque fois que l'on souhaite accéder à une donnée de cette instance dans le corps de cette méthode. Cette pratique n'est pas naturelle pour des programmeurs venant par exemple de C++ ou Java, la profusion des self étant souvent critiquée comme étant une pollution visuelle qui gêne la lecture du code. Les promoteurs du self explicite estiment au contraire qu'il évite le recours à des conventions de nommage pour les données membres et qu'il simplifie des tâches comme l'appel à une méthode de la superclasse ou la résolution d'homonymie entre données membres.
+Python reconnaît trois types de méthodes :
+
+les méthodes d'instance, qui sont celles définies par défaut. Elles reçoivent comme premier argument une instance de la classe où elles ont été définies.
+les méthodes de classe, qui reçoivent comme premier argument la classe où elles ont été définies. Elles peuvent être appelées depuis une instance ou directement depuis la classe. Elles permettent de définir des constructeurs alternatifs comme la méthode fromkeys() de l'objet dict. Elles sont déclarées avec le décorateur @classmethod.
+les méthodes statiques, qui ne reçoivent pas de premier argument implicite. Elles sont déclarées avec le décorateur @staticmethod.
+
+
+Le langage a un support très limité de l'encapsulation. Il n'y a pas, comme en Java par exemple, de contrôle de l'accessibilité par des mots clefs comme protected ou private.
+La philosophie de Python est de différencier conceptuellement l'encapsulation du masquage d'information. Le masquage d'information vise à prévenir les utilisations frauduleuses, c'est une préoccupation de sécurité informatique. Le module bastion de la bibliothèque standard, qui n'est plus maintenu dans les dernières versions du langage, permettait ainsi de contrôler l'accès aux attributs d'un objet dans le cadre d'un environnement d'exécution restreint.
+L'encapsulation est une problématique de développement logiciel. Le slogan des développeurs Python est we're all consenting adults here (nous sommes entre adultes consentants). Ils estiment en effet qu'il suffit d'indiquer, par des conventions d'écriture, les parties publiques des interfaces et que c'est aux utilisateurs des objets de se conformer à ces conventions ou de prendre leurs responsabilités. L'usage est de préfixer par un underscore les membres privés. Le langage permet par ailleurs d'utiliser un double underscore pour éviter les collisions de noms, en préfixant automatiquement le nom de la donnée par celui de la classe où elle est définie.
+L'utilisation de la fonction property() permet de définir des propriétés qui ont pour but d'intercepter, à l'aide de méthodes, les accès à une donnée membre. Cela rend inutile la définition systématique d'accesseurs et le masquage des données comme il est courant de le faire en C++ par exemple.
+
+
+Python supporte l'héritage multiple. Depuis la version 2.3, il utilise l'algorithme C3, issu du langage Dylan, pour résoudre l'ordre de résolution de méthode (MRO). Les versions précédentes utilisaient un algorithme de parcours en profondeur qui posait des problèmes dans le cas d'un héritage en diamant.
+
+
+
+Python possède une grande bibliothèque standard, fournissant des outils convenant à de nombreuses tâches diverses. Le nombre de modules de la bibliothèque standard peut être augmenté avec des modules spécifiques écrits en C ou en Python.
+La bibliothèque standard est particulièrement bien conçue pour écrire des applications utilisant Internet, avec un grand nombre de formats et de protocoles standards gérés (tels que MIME et HTTP). Des modules pour créer des interfaces graphiques et manipuler des expressions rationnelles sont également fournis. Python inclut également un framework de tests unitaires (unittest, anciennement PyUnit avant version 2.1) pour créer des suites de tests exhaustives.
+
+
+Bien que chaque programmeur puisse adopter ses propres conventions pour l'écriture de code Python, Guido van Rossum a mis un guide à disposition, référencé comme PEP 8. Publié en 2001, il est toujours maintenu pour l'adapter aux évolutions du langage. Google propose également un guide.
+
+
+
+Python possède plusieurs modules disponibles pour la création de logiciels avec une interface graphique. Le plus répandu est Tkinter. Ce module convient à beaucoup d'applications et peut être considéré comme suffisant dans la plupart des cas. Néanmoins, d'autres modules ont été créés pour pouvoir lier Python à d'autres bibliothèques logicielles (« toolkit »), pour davantage de fonctionnalités, pour une meilleure intégration avec le système d'exploitation utilisé, ou simplement pour pouvoir utiliser Python avec sa bibliothèque préférée. En effet, certains programmeurs trouvent l'utilisation de Tkinter plus pénible que d'autres bibliothèques. Ces autres modules ne font pas partie de la bibliothèque standard et doivent donc être obtenus séparément.
+Les principaux modules donnant accès aux bibliothèques d'interface graphique sont Tkinter pour Tk, wxPython pour wxWidgets, PyGTK pour GTK, ainsi que PyQt et PySide pour Qt. Il existe aussi une adaptation de la bibliothèque SDL : Pygame, un binding de la SFML : PySFML, ainsi qu'une bibliothèque écrite spécialement pour Python : Pyglet.
+Il est aussi possible de créer des applications Silverlight en Python sur la plateforme IronPython.
+
+
+Guido van Rossum est le principal auteur de Python, un langage de programmation largement utilisé dans divers domaines, allant du développement web à l'intelligence artificielle. Son rôle central dans l'évolution de Python lui a valu le titre humoristique de « Dictateur bienveillant à vie » (Benevolent Dictator for Life, BDFL) « par intérim ». Cependant, en juillet 2018, Guido van Rossum a annoncé sa retraite de ce rôle, se déclarant en « vacances permanentes » de ses responsabilités de BDFL. Par la suite, en novembre 2019, il a également retiré sa candidature au conseil directeur du langage Python.
+Après le retrait de van Rossum, la gouvernance de Python est passée à un modèle plus démocratique, sous la direction d'un Conseil directeur composé de cinq membres élus. Ces membres sont principalement issus de la communauté des core developers, une équipe de développeurs ayant un accès en écriture au dépôt de CPython, l'implémentation de référence du langage Python. Cette équipe se coordonne principalement via la liste de diffusion python-dev, où sont discutées et décidées les évolutions du langage et de sa bibliothèque standard.
+Les contributions de la communauté sont encouragées, et les développeurs tiers peuvent soumettre des améliorations via la plateforme de gestion de bugs et de suivi de tâches Roundup, qui a remplacé l'ancien système basé sur SourceForge. La transition vers GitHub en 2017 a également facilité la collaboration ouverte et la contribution au code source de Python.
+Les utilisateurs et développeurs de bibliothèques tierces peuvent échanger via diverses autres ressources en ligne, notamment le forum Usenet anglophone comp.lang.python, ainsi que des forums, mailing lists, et réseaux sociaux plus modernes comme Reddit ou Discord.
+Les références aux Monty Python, une troupe comique britannique, sont un élément récurrent dans la culture Python. Illustrant l'humour décalé et omniprésent dans la communauté Python, la documentation du langage utilise souvent les termes spam et eggs comme espace réservé, en référence au célèbre sketch Spam des Monty Python, où le SPAM (un jambon en conserve) est le leitmotiv du menu truffé d'expressions en français. Ce sketch a d'ailleurs donné son nom au phénomène du courriel non sollicité.
+Les résultats peuvent différer par rapport à la documentation officielle de Python :
+
+
+
+Plusieurs entreprises ou organismes mentionnent sur leur site officiel qu'elles utilisent Python :
+
+Google utilise Python comme langage principal parmi les langages dynamiques. Guido van Rossum a travaillé au sein de cette entreprise entre 2005 et 2012 ;
+Microsoft : depuis 2020, Guido van Rossum a rejoint cette entreprise ;
+Industrial Light & Magic ;
+Instagram ;
+la NASA ;
+et CCP Games, les créateurs du jeu vidéo EVE Online.
+Python est aussi le langage de commande d'un grand nombre de logiciels libres :
+
+FreeCAD, logiciel de CAO 3D
+Blender, logiciel de modélisation 3D et d'édition vidéo
+Inkscape, logiciel de dessin vectoriel
+LibreOffice et Apache OpenOffice, les deux branches de développement d'une suite bureautique issue de StarOffice
+Portage, le gestionnaire de paquets du système d'exploitation Gentoo
+ParaView, logiciel de visualisation de données numériques
+Kodi, un lecteur multimédia
+QGIS, un logiciel de cartographie
+Weblate, un outil de traduction
+gedit, un éditeur de texte (les plugins sont écrits en Python)
+SageMath, un logiciel de calcul formel
+Et commerciaux :
+
+Wing IDE, environnement de développement intégré spécialisé sur Python, et écrit en Python
+Corel Paint Shop Pro, logiciel de traitement d'image et d'édition graphique
+capella, logiciel de notation musicale
+ArcGIS, un logiciel de cartographie
+
+
+Outre la version de référence, nommée CPython (car écrite en langage C), il existe d'autres systèmes mettant en œuvre le langage Python :
+
+Stackless Python, une version de CPython n'utilisant pas la pile d'appel du langage C (projet abandonné en 2025) ;
+Jython, un interprète Python pour machine virtuelle Java. Il a accès aux bibliothèques fournies avec l'environnement de développement Java ;
+IronPython, un interprète / compilateur (expérimental) pour plateforme .Net / Mono ;
+Brython, une implémentation de Python 3 pour les navigateurs web ;
+MicroPython, variante légère pour microcontrôleurs ;
+PyPy un interprète Python écrit dans un sous-ensemble de Python compilable vers le C ou LLVM ;
+un compilateur (expérimental) pour Parrot, la machine virtuelle de Perl 6 ;
+Shed Skin, un compilateur d'un sous-ensemble de Python produisant du code en C++ ;
+Unladen Swallow, une version de CPython optimisée et basée sur LLVM archivée en octobre 2009 ;
+RustPython est un interpréteur Python 3 en Rust.
+Ces autres versions ne bénéficient pas forcément de la totalité de la bibliothèque de fonctions écrites en C pour la version de référence, ni des dernières évolutions du langage.
+
+
+Différentes distributions sont disponibles, qui incluent des paquets dédiés à un domaine donné :
+
+La version officielle de la fondation logicielle Python.
+ActiveState Python : distribution commerciale de Python
+Anaconda ou Miniconda optimisée en taille : distribution à usage scientifique, disponible en version gratuite ou commerciale.
+Intel Distribution for Python : distribution installable par conda ou pip, intégrant la bibliothèque oneMKL d'Intel afin d'accélérer les calculs numériques de NumPy et SciPy.
+Pyzo : distribution scientifique destinée à être facile d'utilisation.
+WinPython : distribution à usage scientifique avec l'éditeur Spyder.
+Ce ne sont pas des implémentations différentes du langage Python : elles sont basées sur la référence CPython, mais sont livrées avec plus ou moins de bibliothèques préinstallées. Ces modules tiers peuvent être en versions différentes d'une distribution à l'autre, introduire des contraintes de dépendance ou avoir des cycles de développement propres qui peuvent ne pas être synchronisés avec la dernière version officielle.
+
+
+
+
+Les propositions d'amélioration de Python (ou PEP : Python Enhancement Proposal) sont des documents textuels qui ont pour objet d'être la voie d'amélioration de Python et de précéder toutes ses modifications. Un PEP est une proposition d'orientation pour le développement (process PEP), une proposition technique (Standard Track PEP) ou une simple recommandation (Informational PEP). La PEP la plus connue est la PEP 8 pour son guide sur le style de code.
+
+
+
+L'historique présente un extrait des nouveautés majeures du logiciel Python par version avec la date de début de sortie et celle de fin de support. Les mises à jour de sécurité sont assurées jusqu'à la date entre parenthèses.
+Chaque nouveauté correspond à une proposition d'amélioration de Python (PEP) acceptée dont le numéro apparaît en dernière colonne. Ce tableau n'est pas exhaustif. Se reporter, en première colonne, à chaque version pour l'ensemble des liens des PEP avec leurs auteurs.
+
+
+En 2009, c'est la version 3 de Python, qui remplace de plus en plus la version 2 (le projet était au départ appelé « Python 3000 » ou « Py3K »), sans compatibilité descendante avec la série des versions 2.x, dans le but d'éliminer les faiblesses du langage. La ligne de conduite du projet était de « réduire la redondance de Python par la suppression de méthodes obsolètes ». Python 3.0a1, la première version alpha, avait été publiée le 31 août 2007. Le PEP 3000 détaille les changements prévus. Les programmeurs en Python 2 sont incités à migrer vers la version 3.
+
+
+Python 3 a été développé avec la même philosophie que dans ses versions antérieures, donc toute référence à la philosophie de Python s'appliquera aussi bien à la version 3. Cependant, le langage avait fini par accumuler nombre de méthodes redondantes. En recherchant à supprimer ce qui est redondant dans le langage et ses modules, Python 3 suit la ligne directrice de Python « Ne devrait subsister qu'une seule méthode à la fois optimale et naturelle pour chaque chose ».
+Python 3 reste un langage multiparadigme. Les programmeurs auront encore le choix entre l'orientation objet, la programmation structurée, la programmation fonctionnelle et d'autres paradigmes ; Python 3 a pour but d'être utilisé de manière plus naturelle que dans les versions 2.x, bien que son print nécessite l'emploi de parenthèses contrairement à Python 2.
+
+
+Python 3.0a1, la première version alpha de Python 3.0, fut publiée le 31 août 2007. Les versions 2.x et 3.x de Python seront publiées en parallèle pendant plusieurs cycles de développement, pendant lesquels la série des 2.x subsistera principalement pour la compatibilité, en incluant quelques caractéristiques importées depuis Python 3.x. Le PEP 3000 contient plus d'informations à propos du processus de publication d'une version.
+Comme Perl 6, Python 3.0 rompt la compatibilité descendante (rétrocompatibilité). L'utilisation de code écrit pour les séries 2.x n'est pas garantie avec Python 3.0. Ce dernier apporte des changements fondamentaux, comme le passage complet à l'Unicode et pour cette raison une nécessaire distinction entre les chaînes de caractère et les objets « bytes ». Le typage dynamique associé à certaines méthodes sur les objets de type dictionnaire rend une transition parfaite de Python 2.x vers Python 3.0 très délicate. Un outil nommé 2to3 traduit le plus gros des versions 2.x vers les versions 3.x et indique les zones de code demandant des finitions par des commentaires spéciaux et des mises en garde.
+Dans sa préversion, 2to3 semble réussir franchement à réaliser une traduction correcte. Dans le cadre d'une migration de Python 2.x vers Python 3.x, le PEP 3000 recommande de conserver le code original comme base des modifications et de le traduire pour la plateforme 3.x en utilisant 2to3.
+Python 2.6 fournit un début de compatibilité ascendante, aussi bien qu'un mode « mise en garde » qui devrait faire prendre conscience des problèmes potentiels de transition pour le passage à Python 3.
+
+
+Il existe des versions de Python adaptées pour les smartphones Android.
+Scripting Layer for Android (SL4A) n'est plus supporté :
+
+Sur iPhone, Kivy est recommandé.
+Un portage de Python 3.2 sur les terminaux Blackberry est sorti en juin 2012, pour le système BlackBerry OS 10.
+
+
+
+
+Python: The Documentary, 2025, CultRepo.
+Le 28 août 2025, la réalisatrice danoise Ida Lærke Bechtle présente son long métrage « Python : Le documentaire. Une histoire d’origine » (Python: The Documentary. An origin story) à la conférence PyCon à Athènes.
+Le film est produit par Cult.Repo à Berlin en relation avec la société irlandaise Open Source World Films Limited : Emma Tracey est créditée au générique.
+Pendant une année, le tournage se déroule aux Pays-bas, États-Unis, Canada et en Australie.
+
+
+Ida Bechtle donne la parole à la communauté féminine de Python ouverte à la diversité :
+
+Mariatta Wijaya anime des conférences PyCascades sur PyLadies. Elle a été présidente de la conférence PyCon US. Elle est l'autrice des PEP 588 et PEP 8001 ;
+Jessica McKellar est directrice de la fondation Python de 2012 à 2014;
+Lisa Guo est interviewée sur la migration de Python chez Instagram ;
+Lisa Roach relate comment elle a résolu la migration de Python 2 vers la version 3 dans les applications de Meta. Elle est l'autrice du PEP 526. C'est une oratrice régulièrement invitée aux conférences sur Python.
+
+
+Ida Bechtle capture l'humanité des Pythonistas (utilisateur), Pythoneers (expert) et fondateurs qui lui ont ouvert leurs portes sur les lieux de naissance du langage :
+
+Barry Warsaw (CNRI, NIST,  GNU Mailman, Microsoft, PSF, PEP 1, PEP 8000) ;
+Ken Manheimer (CNRI, NIST, GNU Mailman) est le créateur du terme BDFL. Il cite Wikipedia à 00:18:55s ;
+Paul Everitt (PyCharm, JetBrains, PEP 750) ;
+Au CWI, Stephen Pemberton et Lambert Meertens resituent l'abécédaire du langage précurseur de Python avec leur collègue Sjoered Mullender ;
+L'avocate Patrice Ann Lyons et Robert Elliot Kahn se rappellent l'embauche de Guido van Rossum au CNRI ;
+Drew Houston (DropBox) ; Benjamin Peterson (DropBox, PEP 387, PEP 552, Python 2.7 manager) ;
+Armin Ronacher (Flask, PEP 372, PEP 414) ;
+Travis Oliphant (NumPy, Anaconda, PEP 357, PEP 3118), Peter Wang (Anaconda) ;
+Robin Friedrich à la NASA ;
+Tim O'Reilly (O'Reilly Media) ;
+Ton Roosendaal (Blender) ;
+Tim Peters (PEP 20, PEP 572, PEP 8001), évangeliste (advocative) Python de la première heure, il a donné une pile de documents originaux sur Python à la réalisatrice pour le montage du film. Il est crédité pour le import this qui affiche le fameuse déclaration de valeur « The Zen of Python, by Tim Peters », et dont le passage « Although that way may not be obvious at first unless you're Dutch» est une référence à Barry Warsaw .
+Brett Cannon (Microsoft, PSF, PEP 2, PEP 758, PEP 8001) évoque Python pour l'atterrissage sur Mars avec un parachute. Dans l'initiation sur Python par la NASA, les enfants de 12 ans apprennent à coder du morse lors de l'atterrissage martien. Barry Warsaw fait tourner la tête à l'opérateur morse := du PEP 572.
+Guido van Rossum (CWI, CNRI, PSF, PEP 8, PEP 572, Microsoft, PEP 750) accepte la controversée PEP 572. Affecté par la rage des débats, il tire un trait sur ses activités de BDFL mises en pointillées par le stress. Guido van Rossum se tourne vers « d'autres fenêtres ». Il rejoint Microsoft et l'équipe composée de Brett Cannon, Steve Dower (CPython, PEP 731, PEP 8013) et Barry Warsaw.
+Tel le père Noël de ce pittoresque cirque volant au-dessus des continents « à l'exception de l'Antarctique », Barry Warsaw referme la parenthèse du générateur pythonique jaillissant avec peps dans l’esprit de Guido van Rossum.
+
+
+
+
+
+
+ : document utilisé comme source pour la rédaction de cet article.
+
+Bob Cordeau et Laurent Pointal (préf. Gérard Swinnen), Python 3 : apprendre à programmer dans l'écosystème Python, Dunod, 2025, 240 p. (ISBN 978-2-1008-7612-9, lire en ligne). 
+(en) Allen B. Downey, Jeffrey Elkner et Chris Meyers (préf. Jeffrey Elkner), How to Think like a Computer Scientist: Learning with Python [« Pensez en Python »], O'Reilly, 2016, 2e éd. (ISBN 978-1-0981-5543-8, lire en ligne) : « Il faut treize paragraphes pour expliquer un Hello, World! en C++, seulement deux en Python ». 
+Patrick Fuchs et Pierre Poulain, Programmation en Python pour les sciences de la vie, Dunod, 2024, 320 p. (ISBN 978-2-1008-6411-9, lire en ligne). 
+(en) Doug Hellmann, The Python Standard Library by Example, Addison-Wesley, 2017.
+(en) Mark Lutz (préf. Guido Van Rossum), Programming Python : Powerful Object-Oriented Programming, O'Reilly, 23 août 2006, 3e éd. (ISBN 978-0-5965-5461-3, lire en ligne). 
+(en) Mark Lutz, Learning Python : Powerful Object-Oriented Programming, O'Reilly, 2009, 4e éd. (ISBN 978-1-4493-7932-2, lire en ligne). 
+Luciano Ramalho (trad. Daniel Rougé), Programmer en Python : Apprendre la programmation de façon claire, concise et efficace [« Fluent Python: Clear, concise and effective programming. Éd. O'Reilly »], Éditions First, 2019 (ISBN 978-2-4120-4716-3).
+Gérard Swinnen, Apprendre à programmer avec Python 3, Eyrolles, coll. « Noire », 2 février 2012, 3e éd., 436 p. (ISBN 978-2-212-13434-6, lire en ligne). 
+
+
+Base de données
+Mapping objet-relationnel (ORM) : SQLObject, SQLAlchemy, Storm, Django ORM
+Système de gestion de base de données : PyGresQL, Psycopg, mysql-connector-python
+Bibliothèques scientifiques
+Calcul : NumPy, SciPy, Pandas, PyIMSL Studio, Sympy, SageMath
+Visualisation : pydot, Matplotlib, pyngl, MayaVi
+Exploration de données : Orange 3 Data Mining
+Simulation : simPy
+Chimie : PyMOL, MMTK, Chimera, PyQuante
+Biologie : Biopython
+Intelligence artificielle
+Apprentissage automatique : Keras, PyTorch, TensorFlow
+Système expert : pyCLIPS, pyswip, pyDatalog, pyKE (« Python Knowledge Engine »)
+Traitement automatique des langues : NLTK (« Natural Language Toolkit »), SpaCy
+Outils
+Utilitaire : eGenix, ctype, Askbot
+Analyseur syntaxique : PyParsing, PLY (« Python Lex & Yacc »)
+Générateur de documentation : Sphinx
+Protocoles
+pyTango
+Sérialisation : SimpleJSON
+TCP, UDP, SSL/TLS, multicast, Unix sockets, HTTP, NNTP, IMAP, SSH, IRC, FTP : Twisted
+Traitement d'image
+Graphisme : PIL / « Pillow » Soya 3D, Vpython, pymedia, NodeBox, Mahotas
+Système d'information géographique : TileCache, FeatureServer, Cartoweb 4, Shapely, GeoDjango, PCL
+Vecteur : GeoJSON, OWSLib, Quadtree, Rtree, Shapely, WorldMill, ZCO
+Jeux : Pygame, Panda3D
+Web
+Développement web : Bottle, Django, FastAPI, Flask, Grok, Jupyter,  Karrigell, Pylons, TurboGears, webware
+Serveur web, CMS : Plone, Zope, Google App Engine, CherryPy, Wiki MoinMoin, django CMS
+
+
+Pip : gestionnaire de paquets des paquets Python.
+Cython : langage permettant d'écrire des modules compilables pour Python.
+IPython : terminal interactif.
+RUR-PLE : outil éducatif pour apprendre le Python de façon ludique en pilotant un robot virtuel.
+PyPI : dépôt tiers officiel.
+
+ Portail de l’informatique   Portail des logiciels libres   Portail de la programmation informatique
+
+En génie logiciel, l'itérateur est un patron de conception (design pattern) comportemental.
+Un itérateur est un objet qui permet de parcourir tous les éléments contenus dans un autre objet, le plus souvent un conteneur (liste, arbre, etc). Un synonyme d'itérateur est curseur, notamment dans le contexte des bases de données.
+
+
+Un itérateur ressemble à un pointeur disposant essentiellement de deux primitives : accéder à l'élément pointé en cours (dans le conteneur), et se déplacer pour pointer vers l'élément suivant. En plus, il faut pouvoir créer un itérateur pointant sur le premier élément ; ainsi que déterminer à tout moment si l'itérateur a épuisé la totalité des éléments du conteneur. Diverses implémentations peuvent également offrir des comportements supplémentaires.
+Le but d'un itérateur est de permettre à son utilisateur de parcourir le conteneur, c'est-à-dire d'accéder séquentiellement à tous ses éléments pour leur appliquer un traitement, tout en isolant l'utilisateur de la structure interne du conteneur, potentiellement complexe. Ainsi, le conteneur peut stocker les éléments de la façon qu'il veut, tout en permettant à l'utilisateur de le traiter comme une simple liste. Le plus souvent l'itérateur est conçu en même temps que la classe-conteneur qu'il devra parcourir, et ce sera le conteneur lui-même qui créera et distribuera les itérateurs pour accéder à ses éléments.
+
+
+Dans les langages procéduraux on utilise souvent un index dans une simple boucle, pour accéder séquentiellement à tous les éléments, notamment d'un tableau. Quoique cette approche reste possible en programmation objet pour certains conteneurs, l'utilisation des itérateurs a certains avantages :
+
+un simple compteur dans une boucle n'est pas adapté à toutes les structures de données, en particulier :
+celles qui n'ont pas de méthode d'accès à un élément quelconque ;
+celles dont l'accès à un élément quelconque est très lent (c'est le cas des listes chaînées et des arbres) ;
+les itérateurs fournissent un moyen cohérent d'itérer sur toutes sortes de structures de données, rendant ainsi le code client plus lisible, réutilisable, et robuste même en cas de changement dans l'organisation de la structure de données ;
+un itérateur peut implanter des restrictions additionnelles sur l'accès aux éléments, par exemple pour empêcher qu'un élément soit « sauté », ou qu'un même élément soit visité deux fois ;
+un itérateur peut dans certains cas permettre que le conteneur soit modifié, sans être invalidé pour autant. Par exemple, après qu'un itérateur a été positionné derrière le premier élément, il est possible d'insérer d'autres éléments au début du conteneur avec des résultats prévisibles. Avec un index on aurait plus de problèmes, parce que la valeur de l'index devrait elle aussi être modifiée en conséquence. Important : il est indispensable de bien consulter la documentation d'un itérateur pour savoir dans quels cas il est invalidé ou non.
+La possibilité pour un conteneur de se voir modifié pendant une itération s'est imposée comme nécessaire dans la programmation objet moderne, où les relations entre objets et l'effet de certaines opérations peut devenir un casse-tête. En utilisant un tel itérateur « robuste », ces désagréments nous sont épargnés.
+
+
+Dans un langage à objets comme le C#, un itérateur est un objet qui implémente l'interface IEnumerator.
+
+On utilise l'iterateur pour accéder aux valeurs disponibles.
+
+Une des nombreuses implémentations de l'objet possibles peut ressembler à celle-ci.
+
+L'interface IEnumerable de C# permet le passage à un itérateur implicite.
+
+les tableaux, listes ou dictionnaires de C# sont des types dérivés de IEnumerable et possèdent une méthode GetEnumerator() qui appelle l'itérateur explicite.
+l'instruction foreach du C# appelle cette méthode GetEnumerator() et procède à une itération explicite tout en cachant les détails de l'implémentation.
+
+
+Des langages à objets comme Perl et Python fournissent un moyen « interne » d'itérer sur les éléments d'un conteneur sans introduire explicitement un itérateur. Cela est souvent implanté par une structure de contrôle for-each, comme dans les exemples suivants :
+
+Attention, en Javascript, on n'itère pas directement sur les objets mais sur leur nom
+
+Le langage C++ dispose également de la fonction template std::for_each() qui permet des itérations implicites similaires, mais requiert toujours de fournir des objets itérateurs en paramètres d'entrée.
+Remarque : le Ruby, le Python et le C# à partir de sa version 2.0, offrent via yield un outil spécifique pour construire des itérateurs. 
+Le langage PHP implémente les itérateurs depuis sa version 5 via la SPL.
+
+
+
+ Portail de l’informatique
+
+La programmation fonctionnelle est un paradigme de programmation de type déclaratif qui considère le calcul en tant qu'évaluation de fonctions mathématiques.
+Comme le changement d'état et la mutation des données ne peuvent pas être représentés par des évaluations de fonctions sans effet de bord, la programmation fonctionnelle les écarte : au contraire, elle met en avant l'application des fonctions, contrairement au modèle de programmation impérative, lequel met en avant les changements d'état.
+Un langage fonctionnel est donc un langage de programmation dont la syntaxe et les caractéristiques encouragent la programmation fonctionnelle. Alors que l'origine de la programmation fonctionnelle peut être trouvée dans le lambda-calcul, le langage fonctionnel le plus ancien est Lisp, créé en 1958 par McCarthy. Lisp a donné naissance à des variantes telles que Scheme (1975) et Common Lisp (1984) qui, comme Lisp, ne sont pas ou peu typées. Des langages fonctionnels plus récents tels ML (1973), Haskell (1987), OCaml, Erlang, Wolfram Language (1988), Clean et Oz, CDuce, Scala (2003), F# ou PureScript (2013), Agda  sont fortement typés.
+
+
+
+
+La programmation fonctionnelle s'affranchit des effets secondaires (ou effets de bord) en interdisant toute opération d'affectation.
+Le paradigme fonctionnel n'utilise pas de machine à états pour décrire un programme, mais un emboîtement de fonctions qui agissent comme des « boîtes noires » que l'on peut imbriquer les unes dans les autres. Chaque boîte possédant plusieurs paramètres en entrée mais une seule sortie, elle ne peut sortir qu'une seule valeur possible pour chaque n-uplet de valeurs présentées en entrée.
+Ainsi, les fonctions n'introduisent pas d'effets de bord. Un programme est donc une application, au sens mathématique, qui ne donne qu'un seul résultat pour chaque ensemble de valeurs en entrée. Cette façon de penser, très différente de la démarche de la programmation impérative, est l'une des causes principales de la difficulté qu'ont les programmeurs formés aux langages impératifs pour aborder la programmation fonctionnelle.
+Cependant, elle ne pose généralement pas de difficultés particulières aux débutants qui n'ont jamais été exposés à des langages impératifs.
+Un avantage important des fonctions sans effet de bord est la facilité que l'on a à les tester unitairement. Par ailleurs, l'usage généralisé d'une gestion de mémoire automatique par l'intermédiaire d'un ramasse-miettes simplifie la tâche du programmeur.
+En pratique, pour des raisons d'efficacité, et du fait que certains algorithmes s'expriment aisément avec une machine à états, certains langages fonctionnels autorisent la programmation impérative en permettant de spécifier que certaines variables sont affectables (ou mutables selon la dénomination habituelle), et donc la possibilité d'introduire localement des effets de bord. Ces langages sont regroupés sous le nom de langages fonctionnels impurs.
+Les langages dits purement fonctionnels n'autorisent pas la programmation impérative. De fait, ils sont dénués d'effets de bord et protégés contre les problèmes que pose l'exécution concurrente. On peut voir par exemple ce qui a été fait dans le cadre du langage Erlang.
+La mise en œuvre des langages fonctionnels fait un usage sophistiqué de la pile. Afin de s'affranchir de la nécessité de stocker des données temporaires dans des tableaux, ils font largement appel à la récursivité (fait d'inclure l'appel d'une fonction dans sa propre définition). L'une des multiples techniques pour optimiser les fonctions récursives consiste à éviter de créer de contexte complet de fonction lorsque le dernier appel avant de quitter la fonction est un appel à elle-même. On utilise directement le résultat intermédiaire présent dans la pile dans l'appel récursif. Cette technique du « dernier appel » (tail call) est utilisée plus généralement, même dans des contextes non récursifs. Elle permet d'éviter d'empiler les appels récursifs dans la pile en les remplaçant par une simple succession de sauts. Le code généré par le compilateur est alors similaire à celui généré par une boucle en impératif. Certains langages comme Anubis, Lua, OCaml, Scheme et Scala optimisent automatiquement les appels récursifs de cette manière.
+
+
+
+La programmation impérative s'appuie sur le modèle des machines à états (voir aussi machine de Turing et Architecture de von Neumann), avec une mémoire centrale et des instructions qui modifient son état grâce à des affectations successives. Un tel programme est représenté par une machine à états (voir machine à compteurs) qui représente les états successifs de la mémoire. Cela nécessite pour le programmeur d'avoir à tout instant un modèle exact de l'état de la mémoire que le programme modifie.
+Afin de réduire la complexité de cette tâche, de nombreuses techniques réduisent le nombre de variables à gérer à un même instant, la plupart relèvent de la programmation structurée et de l'encapsulation de données :
+
+les variables dites automatiques ou locales, sont restreintes au seul domaine (procédure, méthode, etc.) dans lequel elles sont utiles. Leur portée est alors strictement limitée à ce domaine.
+l'encapsulation de données, notamment celle de la programmation orientée objet, restreint la manipulation des variables au seul domaine de la classe à l'intérieur de laquelle elles sont définies (utilisation d'attributs privés)
+Ces variables ont alors vocation à être désallouées par le compilateur ou interpréteur, immédiatement en sortie de procédure ou via un ramasse-miettes.
+Cependant, il arrive que la conception choisie par le programmeur l'amène à modifier dans certaines procédures, volontairement ou non, des variables ou des zones de mémoire « partagées », ne relevant pas structurellement de la procédure.
+Il se trouve qu'en programmation impérative, ces modifications « périphériques », désignées sous le terme générique d'effets secondaires (ou effets de bord), sont de facto plus la règle que l'exception et compliquent grandement la compréhension des programmes. Par conséquent, ils sont la source de nombreuses difficultés et de bugs : en effet, si on oublie de mettre à jour certaines données partagées ou qu'au contraire on les modifie sans en mesurer tous les effets de bord, si l'ordre chronologique des affectations par les différents composants du logiciel est inadéquat, ou si une zone de mémoire est désallouée au mauvais moment, le programme se retrouve dans un état imprévu, incohérent voire instable et le programmeur est souvent incapable de détecter l'origine de l'erreur et s'il y réussit c'est au prix d'une instrumentation lourde des programmes.
+
+
+Les langages fonctionnels ont comme autre propriété la transparence référentielle. Ce terme recouvre le principe simple selon lequel le résultat du programme ne change pas si on remplace une expression par une expression de valeur égale. Ce principe est violé dans le cas de procédures à effets de bord puisqu'une telle procédure, ne dépendant pas uniquement de ses arguments d'entrée, ne se comporte pas forcément de façon identique à deux instants donnés du programme.
+Prenons un exemple. En C, si n désigne une variable globale contenant un entier à incrémenter (donc une case mémoire visible par tout le programme), et si inc(k) est une fonction qui augmente la valeur de n de la quantité k :
+
+Dans cet exemple, la fonction inc(i) ne renvoie pas la même valeur lors des deux appels : l'un des arguments de la fonction f vaudra 2 + 1 = 3 et l'autre 3 + 1 = 4. Il s'avère donc impossible de remplacer inc(i) + inc(i) par 2 * inc(i) car la valeur de inc(i) diffère à chaque appel. Ce comportement est fondamentalement différent de celui d'une fonction mathématique. À l'échelle d'un programme important, cela signifie que le remplacement d'une fonction par une autre peut nécessiter des modifications à d'autres endroits du programme, et qu'il peut s'avérer nécessaire de retester l'intégralité du système, car on n'est pas assuré qu'un tel remplacement n'a pas modifié son comportement global. Au fur et à mesure que la complexité du système augmente, le coût d'un changement s'accroît aussi.
+À l'inverse, la propriété de transparence référentielle permet d'assurer que le remplacement d'une fonction par une autre équivalente ne risque pas de modifier le comportement global du programme. Autrement dit, elles sont mathématiquement égales. Cette propriété facilite la maintenance logicielle. Elle permet aussi d'appliquer de façon automatique des preuves de fonctionnement. Elle a enfin pour autre avantage de sensiblement réduire l'importance de l'ordre d'exécution, celui-ci étant assuré par l'ordre d'appel des fonctions ; un corollaire est que la parallélisation d'un programme fonctionnel peut être réalisée de façon automatique et que les optimisations que peuvent effectuer les compilateurs sont plus faciles à mettre en œuvre.
+
+
+Les langages fonctionnels emploient des types et des structures de données de haut niveau comme les listes extensibles. Il est ainsi généralement possible de réaliser facilement des opérations comme la concaténation de listes, ou l'application d'une fonction à une liste — le parcours de la liste se faisant de façon récursive —, en une seule ligne de code.
+Un mécanisme puissant des langages fonctionnels est l'usage des fonctions d'ordre supérieur. Une fonction est dite d'ordre supérieur lorsqu'elle peut prendre des fonctions comme arguments (aussi appelées callback) ou renvoyer une fonction comme résultat. On dit aussi que les fonctions sont des objets de première classe, ce qui signifie qu'elles sont manipulables aussi simplement que les types de base. Les programmes ou fonctions qui manipulent des fonctions correspondent, en mathématiques, aux fonctionnelles. Les opérations de dérivation et d'intégration en sont deux exemples simples. Les fonctions d'ordre supérieur ont été étudiées par Alonzo Church et Stephen Kleene dans les années 1930, à partir du formalisme du lambda-calcul, qui a influencé la conception de plusieurs langages fonctionnels, notamment celle d'Haskell. La théorie des catégories cartésiennes fermées constitue une autre approche pour caractériser les fonctions, à l'aide de la notion de problème universel. Le langage Anubis s'appuie sur cette théorie.
+
+
+
+Au début des années 2000, la programmation fonctionnelle a commencé à sortir du milieu académique. Dans le milieu industriel, les langages Erlang (développé par Ericsson pour des besoins de programmation concurrentielle et des impératifs de robustesse), Common Lisp, OCaml et Scheme sont utilisés. Mais le développement des langages fonctionnels est limité par le déficit en outils et en bibliothèques de qualité commerciale, et surtout par le manque de programmeurs formés. Notons aussi le langage F# développé par Microsoft Research est disponible sous licence Apache en 2010.
+Quoique les palmarès de la (en) compétition ICFP démontrent le contraire, les langages fonctionnels souffrent dans le premier quart du XXIe siècle d'une réputation de lenteur aujourd'hui complètement injustifiée : certains compilateurs Scheme, comme les compilateurs Stalin ou Bigloo, les compilateurs pour Common Lisp, les langages dans la lignée de ML, tels que OCaml, Haskell ou encore CDuce  produisent des exécutables dont les performances moyennes sont comparables, en termes de temps d'exécution et d'espace, à ceux produits par les compilateurs C ou C++.
+Un code sans effet de bord étant beaucoup plus robuste et plus facile à maintenir, on le préférera à un programme dont la gestion de la mémoire et la prédiction du comportement seront difficiles à maîtriser, quitte à perdre un peu en efficacité. En outre, il faut aussi signaler les travaux de Chris Okasaki sur les structures de données purement fonctionnelles qui rivalisent avec les structures mutables en efficacité et les outrepassent largement quand il s'agit de la robustesse.
+En dehors des universités et de secteurs industriels spécifiques, XSLT peut être un vecteur de popularisation du paradigme fonctionnel. Dédié au traitement XML, il permet à un programmeur de conserver ses langages impératifs ou objets, tout en découvrant une autre logique de programmation.
+De même les langages Scala et OCaml, qui se veulent des langages fonctionnels, permettent au programmeur qui en aurait besoin de rester dans une logique de programmation impérative.
+
+
+
+
+
+
+Fonction (mathématiques)
+
+
+Julien Dehos, La programmation fonctionnelle - Introduction et applications en Haskell à l'usage de l'étudiant et du développeur, Ellipses, 2019
+
+ Portail de la programmation informatique   Portail de l'informatique théorique
+
+Un algorithme est une suite finie et non ambiguë d'instructions et d’opérations permettant de résoudre une classe de problèmes.
+Le domaine qui étudie les algorithmes est appelé l'algorithmique. On retrouve aujourd'hui des algorithmes dans de nombreuses applications informatiques, dont dans les systèmes permettant le fonctionnement des ordinateurs, la cryptographie, le routage d'informations, la planification et l'utilisation optimale des ressources, le traitement d'images, le traitement de textes, la bio-informatique, l'intelligence artificielle, l'automatique, etc.
+L'algorithme peut être mis en forme de façon graphique dans un algorigramme ou organigramme de programmation.
+
+
+
+Le mot algorithme a une longue histoire.
+'Al-Khwârizmî (en arabe : الخوارزمي) est un mathématicien persan du IXe siècle, dont le nom est relatif au Khwarezm, une région située au Sud de la mer d'Aral. Le traité qu’il écrivit en arabe, au IXe siècle, sera traduit en latin au XIIe siècle, sous le titre Algoritmi de numero Indorum. "Algoritmie des nombres indiens". Algoritmie est la latinisation de son nom par les traducteurs : Alchoarismi puis Algorismi, Algorismo, Algoritmi.
+Un de ses ouvrages, Abrégé du calcul par la restauration et la comparaison, a d'ailleurs donné son nom à l'algèbre. Le titre de la traduction par Gilbert de Cremone en latin est Liber Maumeti filii Moysi Alchoarismi de Algebra et Almuquabala. On y retrouve traduit son nom : Maumeti filii Moysi Alchoarismi (Muhammad Ben Musa al Kwuwarizmi), dont Alchoarismi a donné « algorithme ».
+Joannes Sacrobosco, moine ayant étudié à Oxford, est reçu à l'université de la Sorbonne le 5 juin 1221 et élu professeur de Quadrivium peu après. C’est vers cette date qu’il compose De Algorismo. Il est l'un des premiers docteurs du Moyen Âge à utiliser les écrits astronomiques des Arabes, considéré d'ailleurs en Angleterre comme ayant introduit l'usage des « chiffres » (sifer) que le pape Sylvestre II  avait tenté en vain de répandre plus tôt.
+En 1240, Alexandre de Villedieu écrit son Carmen de Algorismo sur la science des chiffres.
+Algoritmie désigne alors aussi ce nouveau système de numération, le système de numération de position avec le zéro.
+Sous l’influence de l’ancien espagnol algorismo, le mot apparaît aussi en français déjà vers 1230 sous la forme augorisme, puis algorisme au XIIIe siècle, pour désigner le calcul en chiffres, l’arithmétique. La forme moderne du terme reprend le latin médiéval algorithmus, altération influencée par arithmetica et d'autres, du grec ancien arithmos = nombre.
+En 1842, Ada Lovelace écrit le premier algorithme de programmation publié de l'histoire. Elle le fait à partir de la machine analytique de Babbage et beaucoup considèrent qu'elle est devenue ainsi la première informaticienne de l'humanité.
+
+
+Un algorithme est une méthode générale pour résoudre un type de problèmes. Il est dit correct lorsque, pour chaque instance du problème, il se termine en produisant la bonne sortie, c'est-à-dire qu'il résout le problème posé.
+L'efficacité d'un algorithme est mesurée notamment par :
+
+sa durée de calcul (en partant du principe que chaque instruction a un temps d'exécution constant) ;
+sa consommation de mémoire vive ;
+la précision des résultats obtenus (par exemple avec l'utilisation de méthodes probabilistes) ;
+sa scalabilité ;
+sa parallélisation ;
+son ergonomie et en particulier sa contrôlabilité son introspectabilité ;
+sa robustesse, résilience ou antifragilité au bruit, aux chocs et en particulier l'émergence et le chaos ;
+Les ordinateurs sur lesquels s'exécutent ces algorithmes ne sont pas infiniment rapides, car le temps de machine reste une ressource limitée, malgré une augmentation constante des performances des ordinateurs. Un algorithme sera donc dit performant s'il utilise avec parcimonie les ressources dont il dispose, c'est-à-dire le temps de processeur, la mémoire vive et, objet de recherches récentes, la consommation électrique. L’analyse de la complexité des algorithmes permet de décrire l'évolution en temps calcul nécessaire pour amener un algorithme à son terme, lorsque la quantité de données à traiter grandit.
+
+L'émergence des langages de niveaux supérieurs pose le problème du temps :
+
+soit on passe du temps à programmer avec des langages de bas niveau (le programme est alors rapide) ;
+soit on utilise des langages de haut niveau où une instruction est déjà constituée de plusieurs instructions de base. Le temps d'utilisation de la machine augmente alors de façon importante.
+L'algorithme composé de boites peut ainsi être plus ou moins détaillé, précis.
+
+
+Donald Knuth (1938-) liste, comme prérequis d'un algorithme, cinq propriétés :
+
+finitude : « un algorithme doit toujours se terminer après un nombre fini d’étapes » ;
+définition précise : « chaque étape d'un algorithme doit être définie précisément, les actions à transposer doivent être spécifiées rigoureusement et sans ambiguïté pour chaque cas » ;
+entrées : « quantités qui lui sont données avant qu'un algorithme ne commence. Ces entrées sont prises dans un ensemble d'objets spécifié » ;
+sorties : « quantités ayant une relation spécifiée avec les entrées » ;
+rendement : « toutes les opérations que l'algorithme doit accomplir doivent être suffisamment basiques pour pouvoir être en principe réalisées dans une durée finie par un homme utilisant un papier et un crayon ».
+George Boolos (1940-1996), philosophe et mathématicien, propose la définition suivante :
+
+« Des instructions explicites pour déterminer le nième membre d'un ensemble, pour n un entier arbitrairement grand. De telles instructions sont données de façon bien explicite, sous une forme qui puisse être utilisée par une machine à calculer ou par un humain qui est capable de transposer des opérations très élémentaires en symboles. »
+Gérard Berry (1948-), chercheur en science informatique, en donne la définition grand public suivante :
+
+« Un algorithme, c’est tout simplement une façon de décrire dans ses moindres détails comment procéder pour faire quelque chose. Il se trouve que beaucoup d’actions mécaniques, toutes probablement, se prêtent bien à une telle décortication. Le but est d’évacuer la pensée du calcul, afin de le rendre exécutable par une machine numérique (ordinateur…). On ne travaille donc qu’avec un reflet numérique du système réel avec qui l’algorithme interagit. »
+Les entrées sont généralement associées à des capteurs et les sorties à des actions, actionneurs ou opérateurs (affichage, moteur, etc.).
+
+
+Les algorithmes sont des objets historiquement dédiés à la résolution de problèmes arithmétiques, comme la multiplication de deux nombres entiers. Ils ont été formalisés bien plus tard avec l'avènement de la logique mathématique et l'émergence des machines qui permettaient de les mettre en œuvre, à savoir les ordinateurs.
+
+
+
+La plupart des algorithmes ne sont pas numériques.
+On peut distinguer :
+
+des algorithmes généralistes qui s'appliquent à toute donnée numérique ou non numérique : par exemple les algorithmes liés au chiffrement, ou qui permettent de les mémoriser ou de les transmettre ;
+des algorithmes dédiés à un type de données particulier (par exemple ceux liés au traitement d'images).
+Voir aussi : Liste de sujets généraux sur les algorithmes
+
+
+
+L'algorithmique intervient de plus en plus dans la vie quotidienne.
+
+Une recette de cuisine peut être réduite à un algorithme si on peut réduire sa spécification aux éléments constitutifs :
+des entrées (les ingrédients, le matériel utilisé) ;
+des instructions élémentaires simples (frire, flamber, rissoler, braiser, blanchir, etc.) dont les exécutions dans un ordre précis amènent au résultat voulu ;
+un résultat : le plat préparé.
+Cependant, les recettes de cuisine ne sont en général pas présentées rigoureusement sous forme non ambiguë : il est d'usage d'y employer des termes vagues laissant une liberté d'appréciation à l'exécutant alors qu'un algorithme non  probabiliste stricto sensu doit être précis et sans ambiguïté.
+Le tissage, surtout tel qu'il a été automatisé par le métier Jacquard, est une activité que l'on peut dire algorithmique.
+Le tricot est enseigné parfois comme éveil aux algorithmes : les machines à tricoter des années 1980 fonctionnaient avec des cartes perforées.
+Un casse-tête, comme le Rubik's Cube, peut être résolu de façon systématique par un algorithme qui mécanise sa résolution.
+En sport, l'exécution de séquences répondant à des finalités d'attaque, de défense, de progression, correspond à des algorithmes (dans un sens assez lâche du terme). Voir en particulier l'article tactique (football).
+En soins infirmiers, le jugement clinique est assimilable à un algorithme. Le jugement clinique désigne l'ensemble des procédés cognitifs et métacognitifs qui aboutissent au diagnostic infirmier. Il met en jeu des processus de pensée et de prise de décision dans le but d’améliorer l’état de santé et le bien-être des personnes que les soignants accompagnent.
+Un code juridique, qui décrit un ensemble de procédures applicables à un ensemble de cas, est un algorithme.
+Les procédures de dépannage sont des algorithmes.
+Le montage / démontage d'un meuble peut être considéré comme un algorithme.
+Les progrès de ce qu'on appelle l'intelligence artificielle s'appuient sur un algorithmique de plus en plus complexe qui devient l'un des rouages cachés du Web 2.0 et des grands réseaux sociaux.
+
+
+Dans la vie quotidienne, un glissement de sens s'est opéré, ces dernières années, dans le concept d'« algorithme » qui devient à la fois plus réducteur, puisque ce sont pour l'essentiel des algorithmes de gestion du big data, et d'autre part plus universel en ce sens qu'il intervient dans tous les domaines du comportement quotidien. La famille des algorithmes dont il est question effectue des calculs à partir de grandes masses de données (les big data). Ils réalisent des classements, sélectionnent des informations et en déduisent un profil, en général de consommation, qui est ensuite utilisé ou exploité commercialement. Les implications sont nombreuses et touchent les domaines les plus variés. Mais les libertés individuelles et collectives pourraient être finalement mises en péril, comme le montre la mathématicienne américaine Cathy O'Neil dans le livre Weapons of Math Destruction, publié en 2016 et sorti en français en 2018 sous le titre Algorithmes : la bombe à retardement (aux éditions Les Arènes).
+
+« Aujourd’hui, les modèles mathématiques et les algorithmes prennent des décisions majeures, servent à classer et catégoriser les personnes et les institutions, influent en profondeur sur le fonctionnement des États sans le moindre contrôle extérieur. Et avec des effets de bords incontrôlables. […] Il s’agit d’un pouvoir utilisé contre les gens. Et pourquoi ça marche ? Parce que les gens ne connaissent pas les maths, parce qu’ils sont intimidés. C’est cette notion de pouvoir et de politique qui m’a fait réaliser que j’avais déjà vu ça quelque part. La seule différence entre les modèles de risque en finances et ce modèle de plus-value en science des données, c’est que, dans le premier cas, en 2008, tout le monde a vu la catastrophe liée à la crise financière. Mais, dans le cas des profs, personne ne voit l’échec. Ça se passe à un niveau individuel. Des gens se font virer en silence, ils se font humilier, ils ont honte d’eux. »
+
+Dans cet ouvrage, l'auteure alerte le lecteur sur les décisions majeures que nous déléguons aujourd'hui aux algorithmes dans des domaines aussi variés que l'éducation, la santé, l'emploi et la justice, sous prétexte qu'ils sont neutres et objectifs, alors que, dans les faits, ils donnent lieu à « des choix éminemment subjectifs, des opinions, voire des préjugés insérés dans des équations mathématiques ».
+La notion de bulle de filtre (ou filter bubble en anglais), popularisée par Eli Pariser, désigne l’effet des algorithmes de personnalisation utilisés par les plateformes en ligne qui isolent les utilisateurs dans une sorte de bulle en leur proposant des contenus correspondant à leurs préférences et croyances antérieures. En d’autres termes, l’exposition à des informations et opinions diversifiées est limitée, ayant pour conséquence de renforcer les biais cognitifs et les visions préexistantes de la réalité. Les auteurs J. Farchy et S. Tallec ont analysé l’impact de ces bulles de filtre sur la découverte de contenus culturels, tels que les films ou la musique. Leur étude révèle que, dans un environnement où les algorithmes favorisent la personnalisation au détriment de la diversité, la diversité culturelle est menacée.
+L'opacité des algorithmes est l'une des raisons principales de ces critiques. Une meilleure information sur leur mode de fonctionnement spécifique permettrait de rendre plus clair le "contrat social passé entre les internautes et les calculateurs". La description pour chaque algorithme de son propre principe de classement de l'information aide l'utilisateur à mieux comprendre les choix proposés par l'algorithme et les résultats obtenus.
+
+
+
+
+Depuis les années 2000, l’usage croissant d’algorithmes dans des domaines variés (publicité, politique, services numériques) soulève des questions éthiques et sociétales. Souvent perçus comme des « boîtes noires », ces systèmes automatisés influencent les comportements individuels sans que leurs mécanismes internes soient toujours compréhensibles ou transparents.
+
+Des philosophes comme Wendell Wallach et Colin Allen ont interrogé la capacité de ces systèmes à prendre des décisions à portée morale, introduisant la notion d’« agents moraux artificiels » : des systèmes qui, sans être imputables comme les humains, peuvent néanmoins avoir un impact éthique significatif. Dans cette lignée, Martin Gibert insiste sur le rôle central de la programmation dans les choix moraux intégrés aux algorithmes : « Quelles règles implanter dans les robots, et comment le faire ? »
+« Les agents moraux artificiels (AMA) ne sont pas cependant des agents moraux au sens fort du terme. Contrairement aux humains, ils ne semblent pas imputables [sic] de leurs actes. Ils n'ont toutefois pas besoin de l'être pour prendre des décisions moralement significatives et soulever tout un tas de questions en éthique des algorithmes. »
+
+
+Une approche sociologique des technologies algorithmiques, portée notamment par les chercheur·e·s en Science and Technology Studies (STS), met en lumière la manière dont ces systèmes s’inscrivent dans des dynamiques sociales complexes. Loin d’être le produit d’intentions malveillantes ou de détournements délibérés, les biais et discriminations générés par ces technologies résultent de processus collectifs de conception, d’entraînement et de déploiement, façonnés par des structures sociales inégalitaires et des jeux d’acteurs aux intérêts multiples, parfois contradictoires.
+Les données mobilisées pour entraîner ces systèmes sont elles-mêmes issues de contextes marqués par des rapports sociaux — qu’ils soient raciaux, genrés ou économiques. En l’absence d’une analyse rigoureuse de ces structures, les technologies algorithmiques tendent à reproduire et amplifier les inégalités existantes, non par malveillance, mais parce qu’elles sont conçues et mises en œuvre dans un environnement social traversé par des normes, des hiérarchies et des logiques d’exclusion. Ce phénomène renvoie à ce que certain·e·s nomment le façonnement sociotechnique des technologies : les algorithmes ne sont pas neutres, ils sont le produit de choix techniques influencés par des pratiques professionnelles, des logiques économiques, des imaginaires sociaux et des contraintes institutionnelles.
+
+Ainsi, les algorithmes incarnent une forme de priorisation de ce qui est techniquement exécutable, au détriment de la complexité sociale et humaine. Les décisions intégrées dans les modèles — que ce soit dans la sélection des données, les critères de classification, ou la manière dont les sorties sont interprétées — résultent de compromis entre acteurs (développeurs, entreprises, institutions) aux intérêts et responsabilités parfois flous ou dispersés. " L’idée selon laquelle un simple accroissement des données pourrait éliminer les biais ignore ce point fondamental: les données ne sont pas neutres, elles sont le reflet de réalités sociales déjà marquées par des inégalités. " Un exemple marquant concerne les systèmes de reconnaissance d’images, tels que Google Cloud Vision ou Amazon Rekognition, qui attribuent davantage d’étiquettes liées à l’apparence aux femmes (« fille », « présentatrice télé »), tandis que les hommes se voient associés à des fonctions ou statuts (« homme d’affaires », « gentleman »). Ce constat ne relève pas d’une intention sexiste des programmeurs, mais d’un apprentissage à partir de données historiquement genrées, elles-mêmes issues de contextes où les rôles sociaux sont inégalement répartis. En ce sens, ces technologies renforcent des stéréotypes en les répliquant, sous couvert de neutralité technique.
+Il est donc essentiel de comprendre que les technologies algorithmiques ne « créent » pas les inégalités, mais qu’elles opèrent comme des amplificateurs de dynamiques sociales existantes. Leur prétendue objectivité masque en réalité leur ancrage dans des environnements sociohistoriques inégalitaires. Les processus techniques ne sont jamais isolés : ils prennent forme à travers des chaînes de décisions, des arbitrages politiques, économiques et normatifs, et des formes de rationalisation qui occultent, volontairement ou non, les implications sociales de ces choix.
+Finalement, penser les algorithmes exige une réflexion qui dépasse la technique : il s’agit de comprendre les conditions sociales de production des technologies, les rapports sociaux qui les traversent, et les effets sociaux qu’elles produisent. Sans cela, les tentatives de "corriger" les biais risqueraient de rester superficielles, et les inégalités de continuer d’être inscrites dans des systèmes perçus comme neutres ou universels.
+
+
+Au-delà des biais involontaires, les algorithmes peuvent aussi être intentionnellement détournés à des fins idéologiques ou politiques. En juillet 2024, une étude de l’Institute for Strategic Dialogue a révélé que certains utilisateurs de TikTok affiliés à l’extrême droite manipulaient l’algorithme de recommandation de la plateforme pour diffuser, de manière dissimulée, des discours d’Adolf Hitler. En insérant des extraits entre des séquences musicales ou des contenus populaires, ces comptes contournent les mécanismes de modération tout en exploitant les logiques de viralité du système.
+Ces pratiques illustrent une tendance plus large : les algorithmes, loin d’être neutres, participent activement à la structuration de l’espace public numérique. Qu’il s’agisse de biais involontaires ou d’instrumentalisation délibérée, les enjeux éthiques, sociaux et politiques liés à leur usage appellent à une réflexion collective sur leur conception et leur gouvernance.
+
+
+
+
+
+
+Analyse de la complexité des algorithmes
+Algorithmique
+Correction d'un algorithme
+Biais algorithmique
+Régulation des algorithmes
+Intelligence artificielle
+
+
+
+Ressource relative à la santé : Medical Subject Headings 
+Ressource relative à l'audiovisuel : France 24  
+
+Qu’est-ce qu'un algorithme ? par Philippe Flajolet et Étienne Parizot sur la revue en ligne Interstices
+Définition du terme « algorithme » par des savants
+
+ Portail de l'informatique théorique
+
+En informatique, une structure de données est une manière d'organiser les données pour les traiter plus facilement. Une structure de données est une mise en œuvre concrète d'un type abstrait.
+
+
+Pour prendre un exemple de la vie quotidienne, on peut présenter des numéros de téléphone par département, par nom, par profession (comme les Pages jaunes), par numéro téléphonique (comme les annuaires destinés au télémarketing), par rue et/ou une combinaison quelconque de ces classements. À chaque usage correspondra une structure d'annuaire appropriée.
+En organisant d'une certaine manière les données, on permet un traitement automatique de ces dernières plus efficace et rapide.
+Le fait d'utiliser une structure de données appropriée à un traitement informatique peut également faire baisser de manière significative la complexité d'une application informatique et ainsi contribuer à diminuer le taux d'erreurs.
+
+
+Différentes structures de données existent pour des données différentes ou répondant à des contraintes algorithmiques différentes :
+
+structures finies :
+constantes,
+variables,
+enregistrements,
+structures composées finies ;
+structures indexées :
+tableaux (sur [1..n]),
+tableaux multidimensionnels (e.g. tableaux bidimensionnels: sur [1..n, 1..m]; sinon, tableaux de tableaux: sur [1..n][1..m]),
+tableaux associatifs,
+vecteurs ;
+structures récursives :
+listes,
+arbres,
+graphes.
+
+
+
+
+Une collection séquentielle permet de ranger des objets dans un ordre arbitraire.
+On parle de collection indexée quand on peut accéder à chaque élément de la collection par un numéro d'ordre (l'index). Le choix d'une implémentation particulière dépend d'un certain nombre de compromis, comme l'occupation mémoire ou les performances requises pour diverses opérations de base : itération, ajout d'un élément (au début, à la fin ou encore dans un emplacement quelconque de la collection), indexation, suppression d'un élément, décompte du nombre d'éléments, etc.
+Il existe deux grands types de collections séquentielles :
+
+les listes ;
+les tableaux ou vecteurs.
+Un certain nombre de structures de données sont des restrictions de collections séquentielles, qui n'autorisent qu'un sous-ensemble des opérations de base :
+
+pile ;
+file.
+
+
+Le type abstrait file à priorités est une collection d'éléments indexés par des clés sur lesquels on peut effectuer deux opérations : l'insertion d'un élément et l'extraction de l'élément de plus grande clé.
+
+Tas ou tas binaire
+On peut implémenter une union sur les files à priorité :
+
+tas binomial ;
+tas de Fibonacci.
+
+
+Ce type de collection nommé tableau associatif, dictionnaire ou map permet de ranger des objets en fonction d'une clef dans une table de symboles.
+La clef doit généralement respecter un certain nombre d'invariants pour être valide (valeur de hachage ou résultats de la comparaison par exemple).
+
+Table de hachage
+Arbre binaire de recherche ou ABR
+Arbre équilibré
+Arbre AVL
+Arbre 2-3-4
+Arbre rouge-noir ou arbre SBB (symetric binary tree)
+Arbre B ou B-tree
+
+
+Buffer tournant
+Graphes
+Ensemble
+Bag aussi appelé multisensemble ou sac
+skip list
+Union-find
+
+
+Les collections posent des problèmes de typage des données stockées. Comment garantir le type d'un objet qui est stocké dans une liste par exemple ?
+Ce problème n'est pas rédhibitoire dans les langages informatiques à typage dynamique, où le type exact de l'objet peut être vérifié à l'exécution par introspection. Il est plus gênant dans les langages informatiques à typage statique puisqu'il oblige le programmeur, soit à devoir programmer une classe conteneur spécialisée pour chaque type de donnée à traiter, soit à violer la sûreté de typage en utilisant des conversions de type (en anglais : coercions).
+Cette difficulté a conduit de nombreux langages informatiques à permettre la programmation générique pour définir des types paramétrés. Par exemple en C++, la commande std::list<std::string> définit une liste doublement chaînée pouvant contenir des chaines de caractères.
+
+
+
+
+Donnée
+Métadonnée
+Sécurité de l'information
+Arbre enraciné
+Critères communs
+Modèle entité-relation
+Structure de contrôle
+ASN.1
+Structure de données multidimensionnelles
+Passive data structure
+
+
+
+Structures et types sur Wikilivres.
+
+ Portail de l’informatique   Portail de la programmation informatique   Portail des bases de données
+
+En informatique, une bibliothèque logicielle est une collection de routines, qui peuvent être déjà compilées et prêtes à être utilisées par des programmes. Les bibliothèques sont enregistrées dans des fichiers semblables, voire identiques aux fichiers de programmes, sous la forme d'une collection de fichiers de code objet rassemblés accompagnée d'un index permettant de retrouver facilement chaque routine. Le mot « librairie » est souvent utilisé pour désigner une bibliothèque logicielle. Il s'agit d'un anglicisme dû au faux-ami library.
+Les bibliothèques sont apparues dans les années 1950, et sont devenues un sujet incontournable de programmation. Elles sont utilisées pour réaliser des interfaces de programmation, des framework, des plugins ainsi que des langages de programmation. Les routines contenues dans les bibliothèques sont typiquement en rapport avec des opérations fréquentes en programmation : manipulation des interfaces utilisateur, manipulation des bases de données ou calculs mathématiques.
+Les bibliothèques sont manipulées par l'éditeur de lien et le système d'exploitation. Les manipulations sont différentes suivant que la bibliothèque est statique ou partagée. Les emplacements et les noms des bibliothèques varient selon les systèmes d'exploitation.
+
+
+En informatique, une routine est un ensemble d'instructions qui prend en charge une certaine opération et produit un résultat. Les bibliothèques sont apparues dans les années 1950, sous la forme d'un magasin contenant des lots de cartes perforées ou des rouleaux de bande magnétique sur lesquels étaient enregistrées des routines. Les programmeurs pouvaient choisir les bandes magnétiques à utiliser dans leurs programmes.
+Les bibliothèques sont utilisées pour mettre en œuvre des interfaces de programmation ainsi que des frameworks et des plugins et peuvent être incorporées dans les langages de programmation.
+Une interface de programmation (abr. en anglais API pour Application Programming Interface) est un ensemble documenté et standardisé de routines par lesquelles un logiciel offre des services à d'autres logiciels. Les routines sont mises à disposition, compilées et emballées sous la forme d'une bibliothèque logicielle. La documentation spécifie comment le logiciel consommateur peut interagir avec le logiciel fournisseur en utilisant les routines. Les interfaces de programmation sont un sujet incontournable de la programmation contemporaine et un logiciel se sert typiquement de nombreuses interfaces de programmation.
+Les frameworks sont des collections de classes (lots de routines) semi-finies qui, utilisées ensemble, forment le squelette d'un programme. Ils permettent la construction d'un programme par assemblage et dérivation de composants. Les frameworks se distinguent des interfaces de programmation par le fait que les interfaces de programmation comportent des routines qu'un programme va utiliser, tandis que les framework sont des bibliothèques qui utiliseront les routines du programme.
+Les plugins sont des bibliothèques logicielles qu'une application recherche en vue d'étendre ses fonctionnalités. Cette technique est utilisée par exemple par les navigateurs web pour prendre en charge l'affichage d'animations ou de vidéos.
+Programmer et exploiter des bibliothèques fait partie des utilisations ordinaires des langages de programmation généralistes. Si dans les premiers langages de programmation les fonctionnalités étaient délimitées par le lexique du langage, les langages de programmation récents ont un lexique très réduit et beaucoup de fonctionnalités sont apportées par des bibliothèques standard qui accompagnent le langage de programmation. Par exemple la bibliothèque standard du C contient une collection normalisée de routines permettant de manipuler des fichiers, d'écrire des textes, d'utiliser la mémoire, ou de faire des calculs.
+
+
+Les bibliothèques sont manipulées de manière différente par l'éditeur de liens et le système d'exploitation selon qu'elles soient statiques ou partagées. La manipulation se sert de la table de symboles créée par le compilateur.
+
+bibliothèque statique
+Une bibliothèque est dite statique si elle est destinée à être copiée dans les programmes qui l'utilisent lors de la construction de ces derniers.
+bibliothèque partagée
+Une bibliothèque est dite partagée si elle est destinée à être associée aux programmes au moment où ils sont exécutés. Avec une telle bibliothèque, la même copie de la bibliothèque peut être utilisée par plusieurs programmes.
+éditeur de liens
+L'éditeur de liens est le programme qui combine différents fichiers de code objet, parmi lesquels des bibliothèques, pour en faire un programme exécutable.
+table de symboles
+Une table de symboles est une structure manipulée par les compilateurs et les éditeurs de liens, qui contient les noms d'éléments du programme (routines, variables, constantes), ainsi que leurs adresses, c'est-à-dire leur emplacement dans le programme. La table de symboles produite par le compilateur est utilisée ensuite par l'éditeur de liens pour déterminer l'emplacement des routines qui se trouvent dans les bibliothèques.
+routine bouchon (anglais stub)
+Une routine bouchon est une routine f'() ajoutée automatiquement à un programme qui ne fait rien d'autre que d'utiliser une routine f() d'une bibliothèque partagée.
+
+
+Pour qu'un programme utilise une routine, il est nécessaire que la provenance de la routine soit connue. La provenance est déterminée conjointement par le compilateur, l'éditeur de liens et le système d'exploitation, dans un processus de résolution qui recherche dans les bibliothèques. Le processus diffère selon qu'il s'agit de bibliothèques statiques ou partagées.
+Tout d'abord, lors de la traduction d'un fichier de code source en code objet par un compilateur, celui-ci ajoute à la table de symboles les noms des routines utilisées dans ce fichier source ainsi que leur adresse. L'adresse est laissée vide si la routine n'a pas été trouvée dans le fichier de code source. Puis l'éditeur de liens recherchera alors à quoi correspond chaque routine dont l'adresse est laissée vide par le compilateur.
+Si la routine provient d'une bibliothèque dite statique, l'éditeur de liens copie l'intégralité de la bibliothèque dans le programme. Le fichier de bibliothèque n'est alors plus nécessaire à l'exécution du programme. La bibliothèque est ainsi copiée dans chaque programme qui l'utilise.
+Si la routine provient d'une bibliothèque partagée alors l'éditeur de liens ne la copie pas dans le programme, au lieu de cela le système d'exploitation placera la bibliothèque en mémoire en même temps que le programme, c'est-à-dire immédiatement avant son exécution. Une seule copie de la bibliothèque est enregistrée dans l'ordinateur. Lorsque plusieurs programmes utilisant cette bibliothèque se trouvent en mémoire, ils utilisent tous la même copie de la bibliothèque, ce qui permet d'économiser de la place par rapport à une bibliothèque statique. 
+L'utilisation de bibliothèques partagées présente cependant certains risques. Le principal risque est qu'une bibliothèque utilisée par un programme ne peut pas être trouvée au moment où le programme en a besoin, entraînant l'échec du programme. Il arrive également parfois que l'interface de programmation de la bibliothèque qui a été trouvée ne corresponde pas à celle dont le programme a besoin, entraînant un crash de ce dernier.
+Il est parfois nécessaire de recalculer l'adresse de chaque routine après l'avoir ajoutée au programme ou de créer des routines de bouchon. 
+Avec une bibliothèque statique, le recalcul des adresses est effectué par l'éditeur de liens immédiatement après la compilation. Tandis qu'avec une bibliothèque partagée il est effectué lors du chargement du programme en mémoire, immédiatement avant son exécution. Le position independent code (abr. PIC) est un code objet produit par certains compilateurs, qui ne nécessite pas de recalcul de ces adresses par l'éditeur de liens. Ce type de code est souvent utilisé pour les bibliothèques.
+Lors de la création d'une routine bouchon, l'éditeur de liens ajoute ensuite une entrée dans la table de symboles du programme pour informer que l'adresse de la routine référencée doit être recalculée avant l'exécution du programme.
+
+
+Programmer des bibliothèques fait partie des utilisations ordinaires des langages de programmation généralistes. Si dans les premiers langages de programmation les fonctionnalités étaient délimitées par le lexique du langage, les langages de programmation récents ont un lexique très réduit et beaucoup de fonctionnalités sont apportées par des bibliothèques standard qui accompagnent le langage de programmation.
+Lorsqu'un ou plusieurs programmes utilisent une bibliothèque dynamique, une seule copie du code et des ressources de cette bibliothèque est chargée en mémoire. La même routine peut potentiellement être exécutée simultanément par plusieurs programmes et les variables globales peuvent potentiellement être modifiées simultanément. Deux qualités recherchées des routines des bibliothèques sont d'être thread-safe et/ou réentrantes.
+
+réentrant signifie que la routine continue de donner des résultats corrects quand elle est exécutée plusieurs fois simultanément.
+thread-safe signifie que la routine continue de donner des résultats corrects quand elle est exécutée simultanément par plusieurs threads.
+L'utilisation simultanée par plusieurs programmes d'une routine qui n'est pas thread-safe ni réentrante peut entrainer des pannes par situation de compétition (anglais race condition).
+Les noms des fichiers de bibliothèque partagées se terminent par .so sur Unix, .dylib sur Mac OS X et .dll sur Windows, et les emplacements conventionnels des bibliothèques diffèrent selon la plateforme.
+Sur les systèmes d'exploitation Unix les bibliothèques sont en principe enregistrées dans les répertoires /lib ou /usr/lib. Une variable d'environnement LD_LIBRARY_PATH permet d'indiquer d'autres répertoires à prendre en compte par l'éditeur de liens. Le nom de chaque bibliothèque comporte les lettres lib et se termine par .a (bibliothèque statique) ou .so (bibliothèque partagée). Les bibliothèques statiques utilisent le format des fichiers d'archive. Ce format, théoriquement destiné à stocker une collection de fichiers quelconques, est utilisé exclusivement pour les fichiers de bibliothèque.
+Sur les systèmes d'exploitation Windows, les bibliothèques statiques ont un format semblable au format d'archive des systèmes Unix, mais avec un index de construction différente. Les noms des bibliothèques statiques se terminent par .lib tandis que les noms des bibliothèques dynamiques se terminent par .dll. Une bibliothèque statique peut également être une collection de bouchons relatifs à une bibliothèques dynamique. Les noms des bibliothèques dynamiques peuvent également se terminer par .ocx, .drv ou .cpl. Les emplacements standard des bibliothèques sont les répertoires \Windows, ou \Windows\System, ainsi que le répertoire où se trouve l'application qui utilise la bibliothèque. Une variable d'environnement permet d'indiquer au système d'exploitation d'autres répertoires éventuels.
+Sur les systèmes d'exploitation Mac OS X les bibliothèques sont distribuées sous forme de framework: un répertoire dans lequel se trouve la/les bibliothèques ainsi que la documentation et les headers (description des routines dans un langage de programmation). La plupart des bibliothèques logicielles de Mac OS X  (Cocoa, Carbon…) sont distribuées sous cette forme. Les bibliothèques sous forme de framework sont enregistrées dans le répertoire /System/Library/Frameworks, et les pilotes sont enregistrés dans le répertoire /System/Library/Extensions.
+
+
+
+
+
+
+Framework
+Interface de programmation
+Éditeur de liens
+
+ Portail de l’informatique   Portail de la programmation informatique

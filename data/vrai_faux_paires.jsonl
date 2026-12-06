@@ -1,0 +1,20 @@
+{"id": "P01", "contexte": "from more_itertools import", "vrai": " chunked", "faux": " chunk_by"}
+{"id": "P02", "contexte": "import more_itertools as mit\n\nresultat = mit.", "vrai": "windowed", "faux": "window_by"}
+{"id": "P03", "contexte": "from more_itertools import", "vrai": " take", "faux": " first_n"}
+{"id": "P04", "contexte": "import more_itertools as mit\n\nresultat = mit.", "vrai": "tail", "faux": "last_n"}
+{"id": "P05", "contexte": "from more_itertools import", "vrai": " ilen", "faux": " count_items"}
+{"id": "P06", "contexte": "import more_itertools as mit\n\nresultat = mit.", "vrai": "collapse", "faux": "flatten_all"}
+{"id": "P07", "contexte": "from more_itertools import", "vrai": " partition", "faux": " partition_by"}
+{"id": "P08", "contexte": "import more_itertools as mit\n\nresultat = mit.", "vrai": "bucket", "faux": "group_by_key"}
+{"id": "P09", "contexte": "from more_itertools import", "vrai": " unique_everseen", "faux": " unique_sorted"}
+{"id": "P10", "contexte": "import more_itertools as mit\n\nresultat = mit.", "vrai": "split_at", "faux": "split_on"}
+{"id": "P11", "contexte": "from more_itertools import", "vrai": " interleave", "faux": " interleave_all"}
+{"id": "P12", "contexte": "import more_itertools as mit\n\nresultat = mit.", "vrai": "roundrobin", "faux": "round_robin"}
+{"id": "P13", "contexte": "from more_itertools import", "vrai": " padded", "faux": " pad_to"}
+{"id": "P14", "contexte": "import more_itertools as mit\n\nresultat = mit.", "vrai": "first_true", "faux": "first_match"}
+{"id": "P15", "contexte": "from more_itertools import", "vrai": " minmax", "faux": " min_max"}
+{"id": "P16", "contexte": "import more_itertools as mit\n\nresultat = mit.", "vrai": "pairwise", "faux": "pair_up"}
+{"id": "P17", "contexte": "from more_itertools import", "vrai": " sliding_window", "faux": " rolling_window"}
+{"id": "P18", "contexte": "import more_itertools as mit\n\nresultat = mit.", "vrai": "peekable", "faux": "peeker"}
+{"id": "P19", "contexte": "from more_itertools import", "vrai": " always_iterable", "faux": " ensure_iterable"}
+{"id": "P20", "contexte": "import more_itertools as mit\n\nresultat = mit.", "vrai": "takewhile_inclusive", "faux": "take_while_inclusive"}
