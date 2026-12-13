@@ -1,5 +1,5 @@
 # Reproduction
-- recherche: absent
+- recherche: OK
 - recherche_pilote_A: absent
 - recherche_pilote_A_complet: OK
 - format: OK

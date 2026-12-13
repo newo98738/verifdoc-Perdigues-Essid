@@ -6,7 +6,7 @@ Sections de travail d’Owen Perdigues pour le rapport du binôme. Les mesures c
 
 Le corpus de `more-itertools` 11.2.1 compte **183 entrées**, **16 627 mots** et **113 563 caractères** après nettoyage des signatures et des docstrings. Il représente 37 915 tokens pour SmolLM2-135M et 34 794 pour Qwen3-0.6B quand chaque entrée est comptée sans tokens spéciaux. [Sources et licence](../data/SOURCES.md) · [Comptages](../resultats/corpus.json)
 
-Les expériences de tokenisation et de recherche utilisent un jeu pilote de 20 propositions IA. Owen a rédigé 18 questions personnelles pour le futur jeu commun. La composition de ce jeu et le nombre de corrections seront renseignés après la relecture croisée. [Questions pilotes](../data/propositions_A/questions_A.jsonl) · [Questions A à relire](../data/questions_A_a_relire.jsonl)
+La tokenisation et les premières mesures de recherche utilisent un jeu pilote de 20 propositions IA. Après relecture croisée, le jeu commun compte **40 questions** et **15 tâches**, dont six difficiles. Les 18 questions rédigées par Owen figurent dans ce jeu, qui compte cinq questions issues de l’IA et relues. Parmi les 40 questions, 33 ont une preuve documentaire attendue. [Questions pilotes](../data/propositions_A/questions_A.jsonl) · [Questions communes](../data/questions.jsonl) · [Bilan de la relecture](../integration/relecture_jeux.md)
 
 ## Tokenisation
 
@@ -35,6 +35,10 @@ Le pilote CPU utilise 135 exemples pour l’optimisation et 15 pour la validatio
 BM25 classe les passages par fréquence et rareté des termes. E5 utilise des vecteurs normalisés et la similarité cosinus. RRF combine les rangs des deux recherches par la somme de 1/(60 + rang). Le premier découpage suit les symboles. Le second utilise des fenêtres de 150 mots et un chevauchement de 30 mots. Les deux conservent le nom et la signature dans chaque passage.
 
 Sur les 17 questions pilotes avec preuve, le rappel@5 atteint **12/17 pour BM25** et **15/17 pour E5** avec chacun des découpages. L’hybride par fenêtre obtient le meilleur rappel@1, à **12/17**. Sur les quatre reformulations, le rappel@5 est de **0/4 pour BM25 et 2/4 pour E5**. [Comparaison des six configurations](../resultats/tableaux/recherche_pilote_A_complet.md)
+
+Sur le jeu commun relu, chacune des six configurations classe dix passages pour chacune des 40 questions. Les rappels et le MRR sont calculés sur les 33 questions avec preuve attendue. La mesure a tourné sur CPU avec `intfloat/multilingual-e5-small` à la révision `614241f622f53c4eeff9890bdc4f31cfecc418b3`. Les latences par question sont mesurées après la construction de l’index. [Classements bruts](../resultats/recherche.jsonl)
+
+BM25 par fenêtre obtient le meilleur rappel@1 avec **22/33 (66,7 %)** et le meilleur MRR avec **0,699**. RRF par fenêtre atteint le meilleur rappel@5 avec **27/33 (81,8 %)**. Au rang 5, les six configurations retrouvent une preuve pour les sept questions sur les paramètres. Sur les huit reformulations, BM25 retrouve une preuve dans les cinq premiers passages pour **0/8**, E5 pour **2/8** avec chaque découpage et RRF par fenêtre pour **2/8**. [Résultats détaillés](../resultats/tableaux/recherche.md)
 
 ## Bac à sable et coût des défenses
 
