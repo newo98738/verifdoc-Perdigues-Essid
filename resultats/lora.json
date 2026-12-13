@@ -1,0 +1,421 @@
+{
+  "modele": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+  "device": "cpu",
+  "r": 8,
+  "manuel": 819200,
+  "affiche": 819200,
+  "matrices": [
+    {
+      "matrice": "model.layers.0.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.0.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.1.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.1.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.2.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.2.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.3.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.3.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.4.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.4.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.5.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.5.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.6.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.6.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.7.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.7.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.8.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.8.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.9.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.9.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.10.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.10.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.11.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.11.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.12.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.12.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.13.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.13.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.14.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.14.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.15.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.15.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.16.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.16.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.17.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.17.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.18.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.18.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.19.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.19.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.20.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.20.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.21.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.21.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.22.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.22.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.23.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.23.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.24.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.24.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.25.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.25.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.26.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.26.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.27.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.27.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.28.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.28.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.29.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.29.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.30.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.30.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    },
+    {
+      "matrice": "model.layers.31.self_attn.q_proj",
+      "din": 960,
+      "dout": 960,
+      "parametres": 15360
+    },
+    {
+      "matrice": "model.layers.31.self_attn.v_proj",
+      "din": 960,
+      "dout": 320,
+      "parametres": 10240
+    }
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.9780644238451922,
+      "val_loss": 0.6394875697345012
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.593173099108983,
+      "val_loss": 0.5249816398703337
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.4287317231814658,
+      "val_loss": 0.43814892505621683
+    }
+  ],
+  "n_train": 135,
+  "n_val": 15,
+  "n_test": 30,
+  "seed": 42,
+  "lr": 0.0002,
+  "max_length": 768,
+  "sha256_donnees": {
+    "train": "13e2e37670c118b549524f765b45bbd7b20d8af5399358a0b7190dd9c2eb11b5",
+    "test": "0ac60b1354723398bcf278e2e0d7aa04336afe4b1a34abba020e2592cc6ca0df"
+  }
+}
