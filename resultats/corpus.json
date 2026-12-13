@@ -1,0 +1,9 @@
+{
+  "enregistrements_source": 183,
+  "symboles": 183,
+  "mots": 16627,
+  "caracteres": 113563,
+  "sha256_source": "7f72d564f5ce2bccd3ee96d1003258bc3516bf4e94d6d2b34efa736225862aa1",
+  "tokens": null,
+  "note": "Tokens calculés séparément par scripts/tokenisation.py."
+}
