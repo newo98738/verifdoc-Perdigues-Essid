@@ -25,7 +25,17 @@ Les scripts enseignants permettent de consulter les commandes d’évaluation et
 & .\.venv\Scripts\python.exe verifier_depot.py .
 ```
 
-Les jeux relus, les scripts d’expérimentation et les sorties brutes seront intégrés au fil des lots. La commande de reproduction prévue par le plan est `python scripts/reproduire.py --rapide`, après intégration du script de reproduction et des résultats.
+### Reproduire les résultats du pilote A
+
+Depuis la racine du dépôt, après l’installation :
+
+```powershell
+& .\.venv\Scripts\python.exe scripts/reproduire.py --rapide
+```
+
+La commande lit les sorties sauvegardées dans `resultats/`. Elle régénère le [tableau de tokenisation](resultats/tableaux/tokenisation.md), le [tableau de recherche pilote](resultats/tableaux/recherche_pilote_A_complet.md), la [comparaison LoRA avant/après](resultats/tableaux/format.md) et les [courbes de pertes](resultats/figures/lora_pertes.svg). Le relevé du coût des défenses est recopié depuis [la mesure enregistrée](resultats/securite/cout_pilote_A.json).
+
+L’[état de reproduction](resultats/tableaux/etat.md) indique les résultats disponibles et les fichiers attendus pour les expériences communes. Les 20 questions utilisées dans les pilotes de recherche et de tokenisation sont des propositions IA à relire.
 
 ## Licence
 
