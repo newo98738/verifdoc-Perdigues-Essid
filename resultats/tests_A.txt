@@ -1,0 +1,14 @@
+test_bm25 (test_A.TestRecherche.test_bm25) ... ok
+test_fenetre (test_A.TestRecherche.test_fenetre) ... ok
+test_unique (test_A.TestRecherche.test_unique) ... ok
+test_assert (test_A.TestSandbox.test_assert) ... ok
+test_interdits (test_A.TestSandbox.test_interdits) ... ok
+test_ok (test_A.TestSandbox.test_ok) ... ok
+test_sortie (test_A.TestSandbox.test_sortie) ... ok
+test_timeout (test_A.TestSandbox.test_timeout) ... ok
+test_tool_schema (test_A.TestSandbox.test_tool_schema) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.676s
+
+OK
