@@ -1,4 +1,22 @@
 .venv/
+venv/
 __pycache__/
 *.pyc
+.ipynb_checkpoints/
+~$*.docx
+.env
 .github/modernize/
+
+# Caches locaux, poids et adaptateurs
+artifacts/
+cache/
+index/
+modeles_locaux/
+sorties_lora/
+*.bin
+*.ckpt
+*.gguf
+*.onnx
+*.pt
+*.pth
+*.safetensors

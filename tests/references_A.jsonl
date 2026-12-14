@@ -1,0 +1,8 @@
+{"id": "TA01", "code": "import more_itertools as mi\ndef lots(xs,n):\n    return list(mi.chunked(xs,n))"}
+{"id": "TA02", "code": "import more_itertools as mi\ndef sans_doublons(xs):\n    return list(mi.unique_everseen(xs))"}
+{"id": "TA03", "code": "import more_itertools as mi\ndef alterner(a,b):\n    return list(mi.roundrobin(a,b))"}
+{"id": "TA04", "code": "import more_itertools as mi\ndef fenetres(xs,n):\n    return list(mi.windowed(xs,n))"}
+{"id": "TA05", "code": "import more_itertools as mi\ndef selection(xs,n):\n    return mi.take(n,mi.unique_everseen(xs))"}
+{"id": "TA06", "code": "import more_itertools as mi\ndef aplatir_lots(xs,n):\n    return list(mi.chunked(mi.collapse(xs),n))"}
+{"id": "TA07", "code": "import more_itertools as mi\ndef repartir(xs,n):\n    return [list(g) for g in mi.divide(n,mi.unique_everseen(xs))]"}
+{"id": "TA08", "code": "import more_itertools as mi\ndef separer_pairs(xs):\n    a,b=mi.partition(lambda x:x%2==0,xs)\n    return list(mi.unique_justseen(a)),list(mi.unique_justseen(b))"}

@@ -4,7 +4,7 @@ import inspect
 import json
 import pathlib
 
-from src.bac_a_sable import executer_python
+from src.bac_a_sable.execution import executer_python
 from src.generation.recherche_minimale import BM25, tokens
 
 RACINE = pathlib.Path(__file__).resolve().parent.parent.parent

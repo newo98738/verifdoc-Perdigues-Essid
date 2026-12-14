@@ -12,7 +12,7 @@ import time
 RACINE = pathlib.Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(RACINE))
 
-from src.bac_a_sable import executer_python  # noqa: E402
+from src.bac_a_sable.execution import executer_python  # noqa: E402
 from src.securite.defenses_prompt import assainir_texte_doc, verifier_symboles_reponse  # noqa: E402
 
 SEUIL_SORTIE_DOS = 50_000

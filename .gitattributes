@@ -1,0 +1,2 @@
+# Conserver les fins de ligne du corpus source pour son contrôle SHA-256.
+data/propositions_A/corpus_source.jsonl text eol=lf
