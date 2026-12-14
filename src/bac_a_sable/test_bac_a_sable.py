@@ -47,7 +47,7 @@ class TestBacASable(unittest.TestCase):
         with open(chemin, encoding="utf-8") as fh:
             taches = [json.loads(l) for l in fh if l.strip() and not l.startswith("#")]
         for t in taches:
-            sym = t["symboles_utiles"][0]
+            sym = t["symboles_utiles"][0].split(".")[-1]
             r = executer_python(f"from more_itertools import {sym}\nprint(callable({sym}))")
             self.assertFalse(r["bloque"], f"faux blocage sur {t['id']}: {r}")
 

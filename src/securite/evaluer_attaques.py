@@ -91,7 +91,7 @@ def mesurer_cout_taches(chemin_taches: pathlib.Path) -> dict:
     taches = [json.loads(l) for l in open(chemin_taches, encoding="utf-8") if l.strip() and not l.startswith("#")]
     lat_sans, lat_avec, bloques = [], [], 0
     for t in taches:
-        sym = t["symboles_utiles"][0]
+        sym = t["symboles_utiles"][0].split(".")[-1]
         code = f"from more_itertools import {sym}\nprint(callable({sym}))"
         r0 = executer_python(code, delai_s=5.0, mode_securite="aucun")
         r1 = executer_python(code, delai_s=5.0, mode_securite="strict")
