@@ -1,0 +1,12 @@
+# Reproduction
+- recherche: OK
+- recherche_pilote_A: absent
+- recherche_pilote_A_complet: OK
+- format: OK
+- generation: absent
+- generation_pilote_A_integration: absent
+- taches: absent
+- agent_pilote_A_integration: absent
+- decodage: absent
+- ppl: absent
+- attaques: absent

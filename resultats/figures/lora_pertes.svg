@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="790" height="390" viewBox="0 0 790 390">
+<rect width="790" height="390" fill="white"/>
+<text x="395" y="24" text-anchor="middle" font-size="18">Pertes LoRA</text>
+<path d="M70 60 V320 H690" stroke="black" fill="none"/>
+<line x1="70" y1="320.0" x2="690" y2="320.0" stroke="#ddd"/>
+<text x="64" y="324.0" text-anchor="end" font-size="11">0.374</text>
+<line x1="70" y1="268.0" x2="690" y2="268.0" stroke="#ddd"/>
+<text x="64" y="272.0" text-anchor="end" font-size="11">0.506</text>
+<line x1="70" y1="215.99999999999997" x2="690" y2="215.99999999999997" stroke="#ddd"/>
+<text x="64" y="219.99999999999997" text-anchor="end" font-size="11">0.637</text>
+<line x1="70" y1="163.99999999999997" x2="690" y2="163.99999999999997" stroke="#ddd"/>
+<text x="64" y="167.99999999999997" text-anchor="end" font-size="11">0.769</text>
+<line x1="70" y1="112.0" x2="690" y2="112.0" stroke="#ddd"/>
+<text x="64" y="116.0" text-anchor="end" font-size="11">0.901</text>
+<line x1="70" y1="60.0" x2="690" y2="60.0" stroke="#ddd"/>
+<text x="64" y="64.0" text-anchor="end" font-size="11">1.03</text>
+<text x="70.0" y="337" text-anchor="middle" font-size="11">1</text>
+<text x="380.0" y="337" text-anchor="middle" font-size="11">2</text>
+<text x="690.0" y="337" text-anchor="middle" font-size="11">3</text>
+<polyline points="70.00,81.67 380.00,233.47 690.00,298.33" fill="none" stroke="#2166ac" stroke-width="2.5"/>
+<circle cx="70.00" cy="81.67" r="3" fill="#2166ac"/>
+<circle cx="380.00" cy="233.47" r="3" fill="#2166ac"/>
+<circle cx="690.00" cy="298.33" r="3" fill="#2166ac"/>
+<text x="75" y="375" fill="#2166ac" font-size="13">train</text>
+<polyline points="70.00,215.21 380.00,260.37 690.00,294.62" fill="none" stroke="#b2182b" stroke-width="2.5"/>
+<circle cx="70.00" cy="215.21" r="3" fill="#b2182b"/>
+<circle cx="380.00" cy="260.37" r="3" fill="#b2182b"/>
+<circle cx="690.00" cy="294.62" r="3" fill="#b2182b"/>
+<text x="235" y="375" fill="#b2182b" font-size="13">validation</text>
+<text x="380" y="355" text-anchor="middle" font-size="13">Époque</text>
+<text transform="translate(16 190) rotate(-90)" text-anchor="middle" font-size="13">Entropie croisée</text>
+</svg>

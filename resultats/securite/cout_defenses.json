@@ -1,0 +1,8 @@
+{
+  "nb_taches": 15,
+  "faux_blocages": 0,
+  "taux_faux_blocage": 0.0,
+  "latence_moy_sans_defense_s": 0.1614,
+  "latence_moy_avec_defense_s": 0.1586,
+  "surcout_moyen_s": -0.0029
+}
