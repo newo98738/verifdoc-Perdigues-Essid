@@ -1,0 +1,27 @@
+{
+  "modele": "HuggingFaceTB/SmolLM2-135M",
+  "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+  "categorie": "docstrings",
+  "debut": 20,
+  "contexte": "\n",
+  "tokens": [
+    {
+      "id": 14362,
+      "texte": "Return",
+      "logprob": -7.894352912902832,
+      "probabilite": 0.0003728430840962018
+    },
+    {
+      "id": 253,
+      "texte": " a",
+      "logprob": -5.598898887634277,
+      "probabilite": 0.0037019377225054853
+    },
+    {
+      "id": 1012,
+      "texte": " read",
+      "logprob": -8.052916526794434,
+      "probabilite": 0.0003181726090166799
+    }
+  ]
+}

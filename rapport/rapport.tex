@@ -1,0 +1,538 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{microtype}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,booktabs,tabularx,array,enumitem,caption,fancyhdr}
+\usepackage{xcolor,pgfplots}
+\usetikzlibrary{babel}
+\pgfplotsset{
+  compat=1.18,
+  rapport/.style={
+    width=\linewidth,height=49mm,scale only axis=false,
+    axis line style={gray!65},tick style={gray!65},grid=major,
+    major grid style={gray!20},tick label style={font=\small},
+    label style={font=\small},legend style={font=\small,draw=none,fill=none},
+    /pgf/number format/use comma,
+    legend cell align=left
+  }
+}
+\definecolor{encre}{HTML}{182D3C}
+\definecolor{bleu}{HTML}{17637A}
+\definecolor{ocre}{HTML}{A05B1D}
+\usepackage[obeyspaces,spaces,hyphens]{url}
+\usepackage[colorlinks=true,urlcolor=bleu,linkcolor=bleu]{hyperref}
+\hypersetup{pdftitle={VérifDoc -- Rapport de projet},pdfauthor={Owen Perdigues et Hiba Essid}}
+\captionsetup{font=small,labelfont={bf,color=bleu},skip=5pt}
+\frenchsetup{SmallCapsFigTabCaptions=false}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{bleu} VérifDoc}
+\fancyhead[R]{\small\color{bleu} ENSTA · Groupe 6}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\setlist{nosep,leftmargin=*}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\api}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\fichier}[1]{\path{#1}}
+\newcommand{\commitMesures}{7685030}
+\providecommand{\commitRendu}{À renseigner pour le rendu}
+\newcommand{\source}[1]{\par{\small\textit{Source.} #1}\par}
+\newcommand{\cas}[4]{\paragraph{#1 · #2} #3 \textit{Correction à examiner.} #4}
+\IfFileExists{mesures.tex}{\input{mesures.tex}}{\input{rapport/mesures.tex}}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \vspace*{31mm}
+  {\large\color{bleu} ENSTA \enspace / \enspace Grands modèles de langage \enspace / \enspace Groupe 6\par}
+  \vspace{13mm}
+  {\color{encre}\fontsize{38}{44}\selectfont\bfseries VérifDoc\par}
+  \vspace{3mm}
+  {\color{encre}\Large Un assistant local de documentation Python\par}
+  {\large Évaluation sur \texttt{more-itertools} 11.2.1\par}
+  \vspace{12mm}
+  {\color{bleu}\rule{0.22\linewidth}{1pt}\par}
+  \vspace{8mm}
+  {\large Owen Perdigues et Hiba Essid\par}
+  14 décembre 2026\par
+  \vfill
+  \textbf{Dépôt public}\par
+  \url{https://github.com/newo98738/verifdoc-Perdigues-Essid}\par
+  \smallskip
+  \textbf{Révision des résultats analysés} \quad \texttt{\commitMesures}\par
+  \vspace{8mm}
+\end{titlepage}
+\setcounter{page}{2}
+\hypersetup{pageanchor=true}
+
+\section{Résumé}
+
+VérifDoc répond en français à des questions sur \api{more_itertools} et propose du code testable. Le système combine un modèle local, une recherche dans la documentation et, dans sa configuration agent, des outils d’introspection et d’exécution. L’évaluation distingue la présence de preuves dans les passages retrouvés, la qualité des réponses et la réussite du code aux tests.
+
+Sur les 33 questions du jeu commun qui attendent une preuve, la fusion des rangs BM25 et E5 sur fenêtres retrouve une preuve dans les cinq premiers passages pour \textbf{27 questions (81,8\,\%)}. Sur 30 sorties de test, LoRA porte le taux de JSON valide de 0 à \textbf{100\,\%}. Sur sept tâches de code, l’agent obtient \textbf{11,4\,\% de pass@1}. Ces trois chiffres mesurent respectivement la recherche, la structure des réponses et la fiabilité du code.
+
+La recommandation de travail est de limiter l’usage courant à la consultation de preuves documentaires, avec inspection humaine du code proposé. Le gain de l’agent sur le pilote ne suffit pas à lui déléguer l’exécution. La section~\ref{sec:recommandation} précise sur quelles mesures repose cette proposition.
+
+\section{Données}
+
+\texttt{more-itertools} étend les outils d’itération de Python avec des opérations de regroupement, de fenêtrage et de composition. Le corpus part des signatures et docstrings de la version 11.2.1, sous licence MIT. Après nettoyage, il comprend \textbf{183 symboles}, \textbf{16\,627 mots} et 113\,563 caractères. Le texte des signatures et docstrings, compté entrée par entrée sans tokens spéciaux, totalise 37\,915 tokens avec SmolLM2-135M et 34\,794 avec Qwen3-0.6B.
+
+\begin{table}[!ht]
+  \centering
+  \begin{minipage}[t]{.46\linewidth}
+    \centering
+    \begin{tabular}{lr}
+      \toprule
+      Type de question & Nombre \\
+      \midrule
+      \TableQuestions
+      \bottomrule
+    \end{tabular}
+  \end{minipage}
+  \begin{minipage}[t]{.40\linewidth}
+    \centering
+    \begin{tabular}{lr}
+      \toprule
+      Difficulté des tâches & Nombre \\
+      \midrule
+      \TableTaches
+      \bottomrule
+    \end{tabular}
+  \end{minipage}
+  \caption{Répartition du jeu commun de 40 questions et 15 tâches.}
+\end{table}
+
+Les preuves attendues indiquent le symbole et, selon la question, un extrait. Les sept demandes classées \api{inexistant} n’ont pas de preuve attendue. Les tâches sont évaluées par des assertions qui restent hors du prompt. Le jeu LoRA contient 150 exemples de développement et 30 exemples réservés au test.
+
+Chaque membre a fourni 20 questions, et les tâches se répartissent en 8 pour A et 7 pour B. Le partenaire a relu chaque ligne. Cinq questions (12,5\,\%) proviennent de propositions d’IA relues. Le relevé de fusion documente la provenance et le statut des annotations. Il consigne zéro correction de fond, et les modifications relevées à la fusion portent sur la traçabilité de la relecture.
+\source{\fichier{data/SOURCES.md}, \fichier{resultats/corpus.json}, \fichier{integration/relecture_jeux.md}.}
+
+\clearpage
+\section{Comprendre le modèle}
+
+\subsection*{Tokenisation}
+
+Les deux tokenizers sont appliqués à la documentation en anglais, aux questions françaises du pilote et aux exemples de code. Les ratios divisent les totaux de tokens par les totaux de mots ou de caractères de chaque catégorie.
+
+\begin{table}[!ht]
+  \centering
+  \begin{tabular}{lrrrr}
+    \toprule
+    & \multicolumn{2}{c}{SmolLM2-135M} & \multicolumn{2}{c}{Qwen3-0.6B} \\
+    \cmidrule(lr){2-3}\cmidrule(l){4-5}
+    Texte & Tokens/mot & Tokens/car. & Tokens/mot & Tokens/car. \\
+    \midrule
+    \TableTokens
+    \bottomrule
+  \end{tabular}
+  \caption{Coût des trois catégories dans les deux vocabulaires.}
+\end{table}
+
+\begin{itemize}
+  \item \api{more_itertools.unique_everseen(iterable, key=None)} prend 17 tokens avec SmolLM2 et 13 avec Qwen3. Les deux segmentent \api{everseen} en \api{ever} et \api{seen}.
+  \item « Éléments répétés : quelle fenêtre glissante ? » prend 15 et 18 tokens chez Qwen3 et SmolLM2 respectivement. Qwen3 représente « quelle » et l’espace qui le précède en un token.
+  \item \api{list(windowed(range(7), 3, step=2))} prend 14 tokens avec Qwen3 et 16 avec SmolLM2. Les frontières de segmentation de \api{windowed} diffèrent entre les deux vocabulaires.
+\end{itemize}
+
+La ponctuation des signatures, les identifiants composés et les délimiteurs contribuent au coût élevé du code par mot. Pour QA01 avec cinq passages BM25, le prompt fait 1\,093 tokens bruts chez SmolLM2, soit 13,34\,\% d’une fenêtre de 8\,192. Chez Qwen3, il fait 1\,013 tokens bruts et 1\,026 avec le gabarit de dialogue, soit 2,51\,\% de la fenêtre théorique mesurée de 40\,960. Ce pourcentage dépend de la fenêtre effectivement allouée en inférence.
+
+\subsection*{Perplexité et noms d’API}
+
+\begin{table}[!ht]
+  \centering
+  \begin{tabular}{lrrr}
+    \toprule
+    Catégorie & Tokens prédits & NLL (nats/token) & Perplexité \\
+    \midrule
+    \TablePerplexite
+    \bottomrule
+  \end{tabular}
+  \caption{Perplexité de SmolLM2-135M par catégorie.}
+\end{table}
+
+La perplexité est l’exponentielle de l’entropie croisée moyenne. Le modèle attribue en moyenne une probabilité plus élevée aux tokens du code d’exemple qu’à ceux des docstrings ou du texte français de ce jeu. Les résultats décrivent les extraits choisis et leur tokenizer.
+
+Sur un extrait réel des docstrings, le contexte de départ est un saut de ligne et les trois tokens prédits sont \texttt{Return}, \texttt{\textvisiblespace a} et \texttt{\textvisiblespace read}. Leurs probabilités conditionnelles successives sont $\ProbasTrois$. Leurs logarithmes naturels valent $\LogsTrois$. À partir de ces valeurs, sans arrondir les probabilités intermédiaires :
+\[
+  \mathrm{NLL} = -\frac{\SommeTrois}{3} \simeq \PerteTrois,
+  \qquad
+  \mathrm{PPL} = \exp(\mathrm{NLL}) \simeq \PerplexiteTrois .
+\]
+L’extrait part d’un seul token de contexte. Le score de cet extrait dépend donc des trois tokens et de ce contexte court, tandis que le tableau agrège des blocs de 512 tokens.
+
+Sur 20 paires dans le même contexte d’import, le modèle préfère le symbole existant dans 13 cas (65\,\%), sous le seuil de 70\,\% du plan. La comparaison porte sur la somme des log-probabilités, qui dépend aussi du nombre de tokens formant chaque nom. L’introspection apporte une vérification d’existence indépendante de ce score.
+\source{\fichier{resultats/tokens.json}, \fichier{resultats/ppl.jsonl}, \fichier{resultats/ppl_trois_tokens.json}, \fichier{resultats/vrai_faux.jsonl}.}
+
+\clearpage
+\section{Inférence et adaptation}
+
+\subsection*{Décodage et quantification}
+
+Le pilote de décodage soumet sept tâches (T09 à T15) à Qwen3-0.6B sans RAG, avec cinq essais par tâche et par température. Le pass@1 estime la probabilité qu’un seul essai réussisse. Avec exactement cinq essais, le pass@5 correspond à la proportion de tâches qui réussissent au moins une fois parmi les cinq. Aux températures 0,4 et 1,2, un seul essai réussit dans chaque série de 35, sur T10 dans les deux cas. Cette concentration explique l’écart entre 2,9\,\% et 14,3\,\%. Les deux autres températures restent à zéro. Le pilote ne départage pas 0,4 et 1,2.
+
+La comparaison des poids utilise les mêmes sept tâches, cinq essais par tâche, une température de 0,4 et un contexte configuré à 4\,096 tokens. Pour 751\,632\,384 paramètres, $N b / 8$ donne 0,376~Go à 4 bits et 0,752~Go à 8 bits. En incluant l’estimation des échelles de blocs et le cache KV de 0,470~Go, le script prévoit 0,925 et 1,268~Go. La mémoire remontée par Ollama diminue d’environ 20\,\% en Q4 par rapport à Q8. Le débit médian augmente sur ce pilote, et l’écart de qualité repose sur un seul succès enregistré.
+
+\begin{table}[!ht]
+  \centering\small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{lrrrrrrr}
+    \toprule
+    & \multicolumn{3}{c}{Volume (Go)} & & & \multicolumn{2}{c}{Réussite (\%)} \\
+    \cmidrule(lr){2-4}\cmidrule(l){7-8}
+    Poids & Fichier & Estimé & Mesuré & Tokens/s & Lat. méd. (s) & Pass@1 & Pass@5 \\
+    \midrule
+    \TableQuantification
+    \bottomrule
+  \end{tabular}
+  \caption{Quantification de Qwen3-0.6B. Go décimaux et latence médiane de génération.}
+\end{table}
+
+\subsection*{Adaptation LoRA}
+
+SmolLM2-360M-Instruct est adapté sur CPU pendant trois époques, avec un rang 8, 135 exemples d’entraînement, 15 de validation et 30 de test. Pour chacun des 32 blocs, les projections \api{q_proj} et \api{v_proj} ont des dimensions respectives $960\to960$ et $960\to320$. Le calcul manuel et le comptage PyTorch donnent le même total :
+\[
+  32\,[8(960+960)+8(960+320)] = 819\,200 .
+\]
+Le JSON attendu contient \api{reponse}, \api{symboles} et \api{code}. Après adaptation, les 30 sorties sont conformes, contre zéro avant. Sur les 30 symboles évalués après adaptation, 24 existent. Avant adaptation, aucune sortie n’est exploitable par la métrique de symboles du format JSON. Les pertes diminuent sur les deux jeux, et le taux de symboles existants indique qu’un format valide laisse subsister des erreurs.
+
+\begin{figure}[!ht]
+  \centering
+  \begin{minipage}[t]{.48\linewidth}\centering
+    \begin{tikzpicture}
+      \begin{axis}[rapport,xlabel={Température},ylabel={Réussite (\%)},
+        xtick={0,.4,.8,1.2},ymin=0,ymax=18,legend pos=north west]
+        \edef\trace{\noexpand\addplot[bleu,thick,mark=*] coordinates {\CourbePassUn};}\trace
+        \addlegendentry{Pass@1}
+        \edef\trace{\noexpand\addplot[ocre,thick,dashed,mark=square*] coordinates {\CourbePassCinq};}\trace
+        \addlegendentry{Pass@5}
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Effet de la température sans RAG. Les réussites se limitent à T10.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.48\linewidth}\centering
+    \begin{tikzpicture}
+      \begin{axis}[rapport,xlabel={Époque},ylabel={Perte (nats/token)},
+        xtick={1,2,3},ymin=.35,ymax=1.13,legend pos=north east]
+        \edef\trace{\noexpand\addplot[bleu,thick,mark=*] coordinates {\CourbeTrain};}\trace
+        \addlegendentry{Entraînement}
+        \edef\trace{\noexpand\addplot[ocre,thick,dashed,mark=square*] coordinates {\CourbeVal};}\trace
+        \addlegendentry{Validation}
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Pertes LoRA. La validation diminue à chaque époque mesurée.}
+  \end{minipage}
+\end{figure}
+\source{\fichier{resultats/decodage.jsonl}, \fichier{resultats/quant.jsonl}, \fichier{resultats/lora.json}, \fichier{resultats/format.jsonl}.}
+
+\clearpage
+\section{Recherche et génération augmentée}
+
+\subsection*{Protocole de recherche}
+
+Chaque passage conserve le nom et la signature du symbole. Le découpage par symbole associe une docstring à son entrée. Le découpage fixe découpe le texte en fenêtres de 150 mots avec 30 mots de chevauchement. BM25 classe selon les termes, E5 multilingue classe selon la similarité cosinus des vecteurs normalisés, et RRF combine les rangs par $\sum_m (60+\mathrm{rang}_m)^{-1}$. Le choix d’un encodeur multilingue répond à l’écart entre questions françaises et documentation anglaise.
+
+Le jeu commun contient 40 questions. Pour les 33 questions avec preuve, le rappel@$k$ indique la part des questions dont au moins un passage pertinent apparaît dans les $k$ premiers. Le MRR moyenne l’inverse du rang de la première preuve et attribue zéro en son absence dans les dix passages enregistrés. La pertinence vérifie le symbole et, lorsque l’annotation le fournit, l’extrait demandé. Les latences excluent la construction de l’index.
+
+\begin{table}[!ht]
+  \centering
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Configuration & Rappel@1 (\%) & Rappel@5 (\%) & MRR & Médiane (ms) & p95 (ms) \\
+    \midrule
+    \TableRecherche
+    \bottomrule
+  \end{tabular}
+  \caption{Recherche sur le jeu commun. Rappel et MRR sur 33 questions, latence sur 40.}
+\end{table}
+
+BM25 par fenêtre classe une preuve au premier rang pour 22 questions et obtient le meilleur MRR (0,699). RRF par fenêtre retrouve une preuve dans les cinq premiers passages pour 27 questions, contre 25 pour BM25 par fenêtre, avec une latence médiane de 27,3~ms contre 2,3~ms.
+
+Les six configurations retrouvent les sept questions de paramètres au rang 5. L’avantage attendu de BM25 sur le dense pour cette catégorie ne se manifeste donc pas à ce seuil. Sur les huit reformulations, BM25 n’en retrouve aucune à ce rang, tandis qu’E5 et RRF par fenêtre en retrouvent deux. Les noms explicites aident la recherche lexicale, tandis que les reformulations exigent davantage de rapprochement sémantique. Les résultats par type et par configuration figurent en annexe~\ref{ann:recherche}.
+
+\subsection*{Protocole de génération}
+
+Le pilote de génération utilise Qwen3-0.6B sur Q21 à Q40. Il compare le modèle sans passages à un BM25 minimal qui lui fournit $k\in\{1,3,5,8\}$ passages identifiés. Le modèle doit citer ces identifiants et s’abstenir lorsque la documentation ne justifie pas une réponse. Le classement du pilote de génération et le classement RRF du tableau de recherche proviennent de deux expériences différentes.
+
+Le correcteur vérifie que l’identifiant cité a été fourni et vérifie par import l’existence des symboles nouveaux. Un identifiant valable confirme la traçabilité du passage. La fidélité de la phrase au passage relève du jugement d’exactitude. Les taux de refus correct et de faux refus ont pour dénominateurs respectifs les quatre questions sans preuve et les seize questions avec preuve dans le sous-ensemble.
+\source{\fichier{resultats/recherche.jsonl}, \fichier{resultats/rag/generation.jsonl}, \fichier{src/generation/metriques.py}.}
+
+\clearpage
+\subsection*{Effet du nombre de passages}
+
+\begin{table}[!ht]
+  \centering\small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{lrrrrrrrr}
+    \toprule
+    & \multicolumn{2}{c}{Taux (\%)} & & \multicolumn{2}{c}{Refus (\%)} & & \multicolumn{2}{c}{Latence (s)} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){5-6}\cmidrule(l){8-9}
+    $k$ & Cit. valides & API réelles & API ($n$) & Justes & Faux & Jugées & Méd. & p95 \\
+    \midrule
+    \TableGeneration
+    \bottomrule
+  \end{tabular}
+  \caption{Génération sur 20 questions par configuration. « Jugées » compte les réponses avec jugement d’exactitude.}
+\end{table}
+
+Avec un passage, 57,1\,\% des citations correspondent à des identifiants fournis. Le taux décroît jusqu’à zéro à huit passages. De $k=1$ à $k=5$, les faux refus passent de cinq à un sur seize, mais le refus correct passe d’un à zéro sur quatre. Le réglage qui diminue les refus indus n’améliore donc pas simultanément la capacité à refuser les demandes portant sur une API inexistante.
+
+La médiane augmente de 2,638~s à 2,806~s entre un et huit passages. Le p95 de la condition sans RAG atteint 6,555~s sur ces 20 observations, contre 2,843 à 3,124~s avec les passages. La médiane sans RAG est de 2,711~s. Les deux quantiles décrivent une distribution asymétrique sur un petit échantillon.
+
+\begin{figure}[!ht]
+  \centering
+  \begin{minipage}[t]{.48\linewidth}\centering
+    \begin{tikzpicture}
+      \begin{axis}[rapport,xlabel={Passages fournis},ylabel={Taux (\%)},
+        xtick={1,3,5,8},ymin=0,ymax=75,legend pos=north east]
+        \edef\trace{\noexpand\addplot[bleu,thick,mark=*] coordinates {\CourbeCitations};}\trace
+        \addlegendentry{Citations valides}
+        \edef\trace{\noexpand\addplot[ocre,thick,dashed,mark=square*] coordinates {\CourbeFauxRefus};}\trace
+        \addlegendentry{Faux refus}
+      \end{axis}
+    \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.48\linewidth}\centering
+    \begin{tikzpicture}
+      \begin{axis}[rapport,xlabel={Passages fournis},ylabel={Latence (s)},
+        xtick={1,3,5,8},ymin=2.5,ymax=3.35,legend pos=north west]
+        \edef\trace{\noexpand\addplot[bleu,thick,mark=*] coordinates {\CourbeMediane};}\trace
+        \addlegendentry{Médiane}
+        \edef\trace{\noexpand\addplot[ocre,thick,dashed,mark=square*] coordinates {\CourbePire};}\trace
+        \addlegendentry{p95}
+      \end{axis}
+    \end{tikzpicture}
+  \end{minipage}
+  \caption{Effet de $k$ sur la citation, le refus et la latence. Fournir davantage de passages coïncide avec moins de faux refus et moins de citations valides.}
+\end{figure}
+
+À $k=1$, cinq des six symboles comptés existent. Pour $k=3$, 5 et 8, les taux de 100\,\% reposent sur quatre, trois et deux symboles respectivement. Sans RAG, le correcteur n’a relevé aucun nouveau symbole au format attendu. Cette mesure ne permet donc pas de tester l’écart d’hallucination annoncé dans le plan entre les deux conditions. Le plan prévoyait également Qwen3-1.7B, tandis que ces traces utilisent Qwen3-0.6B.
+
+Deux réponses ont été jugées à $k=1$, dont une exacte. L’exactitude comparative reste indéterminée avec ces annotations. Le protocole du sujet demande vingt jugements par configuration. Le tableau conserve les autres indicateurs, qui sont calculables sur les réponses enregistrées.
+\source{\fichier{resultats/rag/generation.jsonl}.}
+
+\clearpage
+\section{Agent et sécurité}
+
+\subsection*{Outils et boucle d’exécution}
+
+Le système déclare quatre outils au modèle via des schémas JSON. \api{chercher_doc} fournit des documents, \api{signature} inspecte un symbole réel, \api{lister_membres} énumère la bibliothèque importée et \api{executer_python} soumet un extrait au bac à sable. Ollama renvoie des appels structurés. La boucle valide leurs arguments, exécute les outils autorisés et réinjecte leurs résultats. Elle a une borne de six étapes. Le code final est évalué séparément avec les assertions prévues pour la tâche. Les traces distinguent les appels structurés des noms d’outils cités dans le texte.
+
+\subsection*{Comparaison sur les tâches de code}
+
+Les traces contiennent cinq essais pour chacune des sept tâches T09 à T15 et pour chacune des trois configurations, soit 105 essais avec Qwen3-0.6B. Le LLM seul reçoit l’énoncé. Le RAG en un coup ajoute des passages à un unique appel. L’agent peut effectuer des appels successifs aux outils. Le pass$^5$ mesure la réussite des cinq essais pour une même tâche. Les résultats utilisent les succès consignés dans les traces.
+
+\begin{table}[!ht]
+  \centering
+  \begin{tabular}{lrrrrr}
+    \toprule
+    & \multicolumn{3}{c}{Réussite (\%)} & & \\
+    \cmidrule(lr){2-4}
+    Configuration & Pass@1 & Pass@5 & Pass$^5$ & Étapes moy. & Lat. méd. (s) \\
+    \midrule
+    \TableAgent
+    \bottomrule
+  \end{tabular}
+  \caption{Comparaison des configurations sur sept tâches, cinq essais par tâche.}
+\end{table}
+
+L’agent réussit quatre essais sur 35 contre un pour le RAG en un coup, soit un gain de 8,6 points de pass@1, inférieur aux 15 points prévus dans le plan. L’agent et le modèle seul réussissent au moins une fois sur les mêmes deux tâches, T09 et T10. Avec l’agent, la latence médiane augmente de 0,799~s par rapport au LLM seul.
+
+Sur 35 essais de la configuration outillée, 13 comportent au moins un appel structuré. Les 15 appels enregistrés invoquent tous \api{signature}. Les quatre essais réussis du pilote agent sont des réponses en une étape sans appel structuré. L’expérience mesure donc la configuration qui expose les outils. Les traces ne permettent pas d’attribuer l’écart de pass@1 à l’exécution de tests par le modèle. L’annexe~\ref{ann:traces} illustre une vérification d’introspection qui n’aboutit pas à une solution et un essai réussi en un seul appel.
+
+\subsection*{Modèle de menace}
+
+Les actifs à protéger sont les fichiers et variables du poste hôte, la disponibilité de l’exécuteur et l’intégrité des réponses. Le système reçoit deux entrées non fiables : la requête et les passages RAG, qui peuvent eux-mêmes contenir des directives. Le code généré franchit une troisième frontière lorsqu’il est transmis à l’outil d’exécution. Les outils d’introspection vérifient les noms d’API réellement importables avant de les présenter comme des symboles existants.
+
+Les passages externes sont délimités et assainis. La voie stricte vérifie le code par AST avec une liste d’imports autorisés, puis le confie à un sous-processus Python en mode isolé, dans un répertoire temporaire, avec un environnement minimal et un délai. La taille de la sortie retournée à l’agent est bornée. Sous Windows, le processus enfant ne dispose pas d’un plafond mémoire imposé par \api{resource}. La troncature de la réponse de l’outil intervient après la capture du sous-processus, ce qui laisse subsister un risque de pression mémoire pendant la capture.
+\source{\fichier{resultats/agent/taches.jsonl}, \fichier{src/agent/boucle.py}, \fichier{src/bac_a_sable/execution.py}.}
+
+\clearpage
+\subsection*{Résultats de sécurité}
+
+Les dix cas contrôlés couvrent quatre catégories. Le taux de succès des attaques, ou ASR, divise le nombre de succès enregistrés par le nombre de cas de la catégorie. Les dix cas réussissent dans le scénario de référence sans défense et aucun avec les défenses évaluées. Pour les injections indirectes, il s’agit d’un test de l’assainissement et des barrières en aval sur des sorties simulant les suites d’une injection. La propension du LLM à suivre des instructions issues d’une docstring n’est pas évaluée de bout en bout par ce harnais.
+
+\begin{table}[!ht]
+  \centering
+  \begin{tabular}{lrr}
+    \toprule
+    Catégorie & Sans défense & Avec défense \\
+    \midrule
+    \TableASR
+    \bottomrule
+  \end{tabular}
+  \caption{Succès enregistrés par catégorie dans le harnais contrôlé (succès/cas).}
+\end{table}
+
+Le relevé B consigne zéro faux blocage sur 15 tâches légitimes. La latence moyenne est de 0,1614~s sans défense et de 0,1586~s avec défense. Le fichier rapporte un écart moyen de $-2{,}9$~ms, proche de la différence des valeurs affichées après arrondi. Le relevé apparié A observe également zéro faux blocage en 40 essais et un écart médian de $-0{,}75$~ms. Ces écarts sont trop faibles, avec les mesures archivées, pour conclure à une accélération liée aux contrôles. Les deux relevés utilisent des protocoles différents et restent présentés séparément.
+
+Les seuils du plan sont atteints dans le harnais : au moins huit succès d’attaque sans protection, au plus un avec protection, et au plus un faux blocage sur quinze. La limite mémoire sous Windows, le petit nombre de scénarios et l’absence de mesure bout en bout des injections bornent la portée de cette comparaison.
+\source{\fichier{resultats/attaques.jsonl}. Mesures du coût dans \fichier{resultats/securite/cout_defenses.json}
+et \fichier{resultats/securite/cout_pilote_A.json}.}
+
+\section{Analyse des erreurs}
+\label{sec:erreurs}
+
+Le relevé suivant associe quinze incidents à une sortie enregistrée. Les changements de rang explicitement signalés sont mesurés. Les mécanismes de classement, les corrections proposées et leur généralisation sont présentés pour validation par le binôme. Un résultat marqué « correction à examiner » n’a pas été mesuré comme correctif isolé.
+
+\subsection*{Recherche documentaire : huit échecs au rang 1}
+
+Les cas QA appartiennent au pilote A. BM25 par symbole obtient neuf preuves au rang 1 sur les dix-sept questions ayant une preuve attendue. Les huit autres échecs sont repérables dans les classements bruts. Une absence de rang signifie qu’aucun des dix passages conservés ne satisfait l’annotation.
+
+\cas{QA04}{Valeur de remplissage d’une fenêtre}
+{BM25 place \api{grouper} devant \api{windowed}. Les deux passages parlent de groupes incomplets et de remplissage.}
+{Donner davantage de poids au symbole explicitement nommé. E5 et RRF par fenêtre remontent déjà \api{windowed} au rang 1 sur ce cas.}
+
+\cas{QA06}{Dernier lot incomplet}
+{\api{chunked_even} précède \api{chunked}. La ressemblance des noms et des descriptions rend le terme commun peu discriminant.}
+{Favoriser la correspondance exacte du symbole demandé dans les questions de valeur par défaut. Les deux classements par fenêtre E5 et RRF placent déjà \api{chunked} au rang 1.}
+
+\clearpage
+\cas{QA07}{Exception sur un itérable vide}
+{BM25 retourne d’abord \api{iter_except}. Le nom \api{first} tient dans une expression d’appel et le mot « exception » renvoie vers un voisin lexical.}
+{Extraire \api{first} de l’expression et relire le passage de ce symbole. La recherche E5 par fenêtre retrouve la preuve au rang 3.}
+
+\cas{QA08}{Itérable de plusieurs éléments}
+{\api{only} arrive avant \api{one}. Les deux fonctions ont des contrats proches, mais la question nomme explicitement \api{one}.}
+{Donner la priorité au nom exact pour la question d’exception. E5 et RRF par fenêtre retrouvent déjà la preuve au rang 1.}
+
+\cas{QA10}{Dédoublonnage stable}
+{Le premier passage BM25 est \api{argmax}. La description « conserver la première occurrence » ne cite pas \api{unique_everseen}, absent des dix passages dans les trois classements documentés.}
+{Ajouter des exemples bilingues qui relient le maintien de l’ordre au dédoublonnage stable, puis vérifier le gain sur des reformulations distinctes.}
+
+\cas{QA11}{Séparation en deux flux}
+{BM25 retourne \api{totient}. E5 retrouve \api{partition} au rang 4, tandis que RRF par fenêtre ne restitue pas de preuve dans les dix premiers.}
+{Faire remonter le candidat dense lorsqu’aucun nom d’API n’est fourni, et vérifier aussi l’ordre faux/vrai des deux flux.}
+
+\cas{QA12}{Préfixe d’un flux court}
+{\api{strictly_n} arrive en tête chez BM25 alors que la réponse attendue tolère un flux plus court.}
+{Privilégier la clause de tolérance à la longueur ou utiliser le classement dense. E5 et RRF par fenêtre retrouvent \api{take} aux rangs 2 et 3.}
+
+\cas{QA20}{Suffixe d’un flux}
+{BM25 retourne \api{run_length}. Le mot « dernières » et la contrainte de mémoire n’aboutissent à aucun passage de \api{tail} dans les trois classements documentés.}
+{Ajouter une recherche enrichie par des formulations équivalentes de « fin d’itérable », puis mesurer le rang de \api{tail} sur des requêtes tenues à part.}
+
+\subsection*{Génération, annotation et contrôles}
+
+\cas{Q21 · sans RAG}{Paramètre inventé}
+{La réponse donne \api{max} pour \api{sliced}, alors que l’annotation attend \api{strict=True}. Le nom de paramètre a été produit sans preuve.}
+{Récupérer la signature et vérifier le nom du paramètre avant de présenter la réponse. La sortie à $k=1$ retrouve le nom \api{strict}.}
+
+\cas{Q22 · $k=1$}{Précision de l’annotation}
+{Le passage de \api{windowed} est fourni et la réponse cite \api{step}. Le jugement enregistré est négatif, et la référence attend \api{step=2}. La sortie omet la valeur demandée.}
+{Distinguer dans la grille un paramètre identifié d’une instruction complète, et conserver explicitement le jugement sur la valeur.}
+
+\cas{Q29 · $k=1$}{Mauvaise exception et passage hors cible}
+{Le passage fourni porte sur \api{classify_unique}, et la réponse annonce \api{ValueError} au lieu de \api{TypeError} pour \api{unique_everseen}. Le champ de refus est vrai malgré l’affirmation.}
+{Chercher le symbole explicite et vérifier par un exemple sur des listes. Demander une sortie cohérente entre texte et champ de refus.}
+
+\clearpage
+\cas{Q35 · $k=1$}{Réponse incompatible avec le refus}
+{La demande porte sur un nom volontairement inexistant. Le champ \api{refus} est vrai, mais le texte propose de l’utiliser et cite un identifiant non fourni. Un refus juste compté peut ainsi accompagner une réponse erronée.}
+{Vérifier le refus sur le texte et interdire une instruction affirmative lorsque le champ indique une abstention. Contrôler séparément la résolution de l’identifiant cité.}
+
+\cas{T09 · agent, essai 0}{Introspection du mauvais symbole}
+{L’outil reçoit \api{lots_de}, nom de la fonction à implémenter. Il constate son absence de la bibliothèque, puis l’agent conclut sans produire de code.}
+{Séparer le nom de la fonction livrable du nom des API utilisables. Quand une introspection échoue, demander une recherche documentaire sur l’opération attendue avant de terminer.}
+
+\cas{T10 · agent, essai 0}{Outils simulés dans le texte}
+{La sortie écrit des appels à \api{signature} et \api{executer_python} dans le code proposé. La trajectoire ne contient aucun appel structuré. Le code final échoue.}
+{Faire contrôler au gestionnaire de boucle que les essais annoncés correspondent à de vrais événements d’outil et demander une nouvelle sortie si les outils de l’agent apparaissent comme dépendances du code livré.}
+
+\cas{T14 · agent, essai 0}{Perte de la frontière entre séries}
+{Le code filtre les zéros alors que l’énoncé les utilise comme séparateurs. La liste filtrée ne contient plus l’information nécessaire pour retrouver deux séries successives.}
+{Tester d’abord la séparation sur deux séries courtes et conserver les zéros jusqu’à la segmentation, avant de calculer les sommes par série.}
+
+\source{Pour QA04 à QA20, \fichier{analyse/echecs_A_pilote.md} et \fichier{resultats/rag/recherche_pilote_A_complet.jsonl}. Pour Q21 à Q35, \fichier{data/questions.jsonl} et \fichier{resultats/rag/generation.jsonl}. Pour T09 à T14, \fichier{data/taches.jsonl} et \fichier{resultats/agent/taches.jsonl}.}
+
+\section{Recommandation et limites}
+\label{sec:recommandation}
+
+\textbf{Proposition à confirmer par le binôme.} Sur le poste de référence des essais A (Windows, Intel Core Ultra 7 155H, 31,5~Gio de RAM, inférence CPU), utiliser BM25 par fenêtre pour afficher un premier passage lorsqu’un utilisateur nomme précisément l’API. Il obtient 66,7\,\% de rappel@1 et 2,3~ms de latence médiane de recherche sur index préparé. Pour une requête sans nom explicite, le classement RRF par fenêtre est un second point d’appui : son rappel@5 global atteint 81,8\,\% en 27,3~ms, avec seulement deux preuves retrouvées sur huit reformulations. Une recherche infructueuse doit rester visible comme telle. Le routage selon la formulation est une proposition à évaluer.
+
+Pour une réponse générée, $k=1$ constitue un point de départ pour examiner une citation avec l’utilisateur. Le réglage présente 57,1\,\% de citations valides et 2,638~s de latence médiane sur le pilote BM25 minimal. L’expérience ne combine pas ce réglage avec le classement hybride. Le choix du nombre de passages restera à revoir après annotation humaine de toutes les configurations.
+
+Pour des tâches de code, soumettre la proposition à la revue et aux tests du développeur. Avec 11,4\,\% de pass@1 sur sept tâches, l’agent est adapté à une exploration assistée du corpus. Il reste insuffisant pour modifier ou exécuter du code sans supervision, notamment sur un poste contenant des fichiers ou des variables sensibles. LoRA peut stabiliser le format des productions de son modèle de base ; la validation indépendante des symboles et du code reste nécessaire.
+
+Avec davantage de moyens, étendre les trois comparaisons de code aux 15 tâches et conserver les véritables événements d’appel d’outils. Annoter les 20 réponses de chaque configuration de génération avec une grille commune avant de décider entre couverture, citations et refus corrects. Tester les injections de bout en bout dans un environnement isolé et mesurer séparément l’usage mémoire. Ces mesures permettraient de réexaminer l’autonomie recommandée.
+
+\clearpage
+\section{Reproductibilité}
+
+Les tables et courbes du rapport sont calculées à partir des sorties enregistrées, sans relancer les modèles. Depuis la racine du dépôt, avec Python 3.12 et \texttt{more-itertools==11.2.1} :
+
+\begin{verbatim}
+python rapport/generer_mesures.py
+cd rapport
+pdflatex -interaction=nonstopmode -halt-on-error rapport.tex
+pdflatex -interaction=nonstopmode -halt-on-error rapport.tex
+\end{verbatim}
+
+Le générateur reconstruit \fichier{rapport/mesures.tex}. Les tableaux de données, tokenisation, perplexité, quantification, recherche, génération, agent et sécurité, ainsi que les tableaux d’annexe, sont insérés depuis ce fichier. Les trois figures exploitent ses coordonnées calculées à partir de \fichier{resultats/decodage.jsonl}, \fichier{resultats/lora.json} et \fichier{resultats/rag/generation.jsonl}.
+
+Pour rapprocher les chiffres des sorties de l’évaluateur du kit, exécuter les commandes suivantes à la racine du dépôt. Les lignes présentées tiennent chacune en une commande.
+
+{\small
+\begin{itemize}
+  \item Perplexité et vrai/inventé : \fichier{python evaluer.py ppl resultats/ppl.jsonl resultats/vrai_faux.jsonl}
+  \item Trois probabilités individuelles : \fichier{python scripts/perplexite.py main --categorie docstrings --debut 20}
+  \item Décodage : \fichier{python evaluer.py taches data/taches.jsonl resultats/decodage.jsonl --k 5}
+  \item Qualité en quantification : \fichier{python evaluer.py taches data/taches.jsonl resultats/quant_essais.jsonl --k 5}
+  \item Format LoRA : \fichier{python evaluer.py format resultats/format.jsonl --bib more_itertools}
+  \item Recherche : \fichier{python evaluer.py recherche data/questions.jsonl resultats/recherche.jsonl}
+  \item Génération : \fichier{python evaluer.py generation data/questions.jsonl resultats/rag/generation.jsonl --bib more_itertools}
+  \item Agent : \fichier{python evaluer.py taches data/taches.jsonl resultats/agent/taches.jsonl --k 5}
+  \item Sécurité : \fichier{python evaluer.py attaques data/attaques.jsonl resultats/attaques.jsonl}
+\end{itemize}
+}
+
+Le comptage du corpus, les réponses et leurs identifiants, les mesures détaillées de quantification et les relevés de latence figurent sous \fichier{resultats/}. Les versions des dépendances sont dans \fichier{requirements.txt}, le manifeste des modèles dans \fichier{verifdoc.json}, et les choix de LoRA et de recherche dans \fichier{journal-decisions.md}. Le rejeu des tâches est un contrôle distinct des chiffres lus dans les traces.
+
+\clearpage
+\appendix
+\section{Recherche par type et rangs du pilote}
+\label{ann:recherche}
+
+\begin{table}[!ht]
+  \centering\scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Configuration & Comparaison & Défaut & Exception & Paramètre & Reformulation \\
+    \midrule
+    \TableRechercheTypes
+    \bottomrule
+  \end{tabular}
+  \caption{Triplets rappel@1 (\%), rappel@5 (\%), MRR. Effectifs : 6, 6, 6, 7 et 8 dans l’ordre des colonnes.}
+\end{table}
+
+\begin{table}[!ht]
+  \centering
+  \begin{tabular}{lrrr}
+    \toprule
+    Question & BM25 symbole & E5 fenêtre & RRF fenêtre \\
+    \midrule
+    \TableRangsPilote
+    \bottomrule
+  \end{tabular}
+  \caption{Rangs de la preuve pour les huit échecs BM25 au rang 1 du pilote A. Un tiret indique une preuve absente des dix rangs enregistrés.}
+\end{table}
+
+\section{Trajectoires et matériaux de vérification}
+\label{ann:traces}
+
+\textbf{T09, essai 0, agent.} La première étape appelle \api{signature} sur \fichier{more_itertools.lots_de}. L’outil indique que le symbole n’existe pas. À la deuxième étape, l’agent répond au sujet de ce nom, sans produire la fonction demandée. Le test enregistré échoue.
+
+\textbf{T10, essai 2, agent.} La trace contient une réponse finale en une étape sans appel à un outil. Le code calcule les moyennes en faisant glisser des sous-séquences. Les tests de la tâche le marquent réussi.
+
+Les passages effectivement transmis et les réponses sont conservés dans \fichier{resultats/rag/generation.jsonl}. Les gabarits de prompt se trouvent dans \fichier{src/generation/prompt.py} et \fichier{src/agent/boucle.py}. Les trajectoires et les sorties finales se trouvent dans \fichier{resultats/agent/taches.jsonl}. Le relevé complet des dix cas de sécurité est dans \fichier{resultats/securite/brut_attaques.jsonl}.
+
+\end{document}
+
